@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scaffold reference: comp-3-beam.png</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400&family=Alyamama:wght@300&display=swap">
+  <link rel="stylesheet" href="layout.css">
+  <style>html,body{margin:0}body{background:#101e1e}.region{box-sizing:border-box}.region.text p{white-space:pre-wrap}</style>
+</head>
+<body>
+<!-- Reference only. Every region sits at its measured box inside a comp-aspect frame. Take the boxes (layout.css), keep your own semantic structure. -->
+<main class="comp-frame" style="max-width:1344px">
+  <div class="r-ground region texture" data-region="ground" style="background-image:url('../../../assets/plates/ground.png');background-repeat:repeat"></div>
+  <figure class="r-tidemother region plate" data-region="tidemother"><img src="../../../assets/plates/tidemother.png" alt="" style="width:100%;height:100%;object-fit:contain;object-position:top left"></figure>
+  <figure class="r-lighthouse region plate" data-region="lighthouse"><img src="../../../assets/plates/lighthouse.png" alt="" style="width:100%;height:100%;object-fit:contain;object-position:top left"></figure>
+  <figure class="r-fog region plate" data-region="fog"><img src="../../../assets/plates/fog.png" alt="" style="width:100%;height:100%;object-fit:contain;object-position:center"></figure>
+  <div class="r-title region text" data-region="title"><!-- BEACONFALL in huge brass-foil condensed serif capitals cropped at both edges --><p style="font-size:var(--r-title-font);font-family:var(--r-title-family),sans-serif;font-weight:var(--r-title-weight);line-height:1.05;margin:0">title</p></div>
+  <div class="r-wordmark region text" data-region="wordmark"><!-- BEACONFALL small brass wordmark with 'A SERIES BY OREN HALE' beneath --><p style="font-size:var(--r-wordmark-font);line-height:1.05;margin:0">wordmark</p></div>
+  <div class="r-nav region control" data-region="nav"><!-- nav links THE TIDE, BESTIARY, THE BOOKS, READ, THE COAST in ivory small caps: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop nav); a control need not have button chrome --></div>
+  <div class="r-rule region chrome" data-region="rule"><!-- thin brass horizontal rule under the header --></div>
+  <div class="r-tagline region text" data-region="tagline"><!-- When the lamp dies, the city falls. in ivory book serif --><p style="font-size:var(--r-tagline-font);font-family:var(--r-tagline-family),sans-serif;font-weight:var(--r-tagline-weight);line-height:1.05;margin:0">tagline</p></div>
+  <div class="r-cta region control" data-region="cta"><!-- brass foil label button READ CHAPTER ONE: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop cta); a control need not have button chrome --></div>
+  <div class="r-booklink region text" data-region="booklink"><!-- small link Book I â€” The Last Lamp --><p style="font-size:var(--r-booklink-font);line-height:1.05;margin:0">booklink</p></div>
+  <div class="r-beam region chrome" data-region="beam"><!-- warm lamp light cone from the lighthouse lamp toward upper right, rendered live by a WebGL shader that follows the pointer --></div>
+  <div class="r-shade region chrome" data-region="shade"><!-- dark empty ground above the title, page background only --></div>
+</main>
+</body>
+</html>
