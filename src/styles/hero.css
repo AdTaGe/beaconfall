@@ -23,16 +23,19 @@
 }
 .hero > * { position: absolute; }
 
-/* Aspect-locked stage: object-fit:cover for the whole composition, so plates, beam and text stay registered. */
+/* Aspect-locked stage, anchored by width so the title crop stays even at both edges, so plates, beam and text stay registered. */
 .hero__stage, .hero__header, .hero__cta-block {
-  --sw: max(100cqw, 100cqh * 1344 / 756);
-  container-type: size; pointer-events: none;
+    container-type: size; pointer-events: none;
 }
 .hero__stage {
-  z-index: 1; width: var(--sw); aspect-ratio: 1344 / 756;
-  left: calc((100cqw - var(--sw)) / 2); top: calc((100cqh - var(--sw) * 756 / 1344) / 2);
+  z-index: 1; left: 0; width: 100%; aspect-ratio: 1344 / 756;
+  top: calc((100cqh - 100cqw * 756 / 1344) / 2); /* width-anchored: crops vertically when short, centres when tall */
 }
 .hero__stage > * { position: absolute; }
+/* taller than 16:9: the stage is letterboxed by the ground texture, so feather its top and bottom edges */
+@container (aspect-ratio < 1.7) {
+  .hero__stage { mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+}
 .hero__stage > .hero__plate, .hero__stage > .hero__fog, .hero__stage > .hero__title { pointer-events: none; }
 /* UI stages: width = viewport (never cropped sideways), pinned top / bottom so nav and CTA stay on screen */
 .hero__header, .hero__cta-block { left: 0; width: 100%; aspect-ratio: 1344 / 756; }
@@ -98,10 +101,10 @@
 }
 .hero__wordmark-name { font-family: var(--font-display); font-size: 2.45cqw; text-transform: uppercase; letter-spacing: 0.035em; }
 .hero__wordmark-by { font-size: max(11px, 0.85cqw); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.15cqw; }
-.hero__nav { right: 4.62%; top: var(--r-nav-y); width: max(var(--r-nav-w), 27rem); }
+.hero__nav { right: 4.62%; top: var(--r-nav-y); width: max(var(--r-nav-w), 29rem); }
 .hero__nav ul { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
 .hero__nav a {
-  font-size: max(13px, 1.02cqw); letter-spacing: 0; text-transform: uppercase; text-decoration: none;
+  font-size: max(13px, 1.02cqw); letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none;
   color: var(--ivory-dim); padding: 0.4cqw 0; font-weight: 300;
 }
 .hero__nav a:hover { color: var(--brass-light); }
@@ -136,7 +139,7 @@
 .hero__cta:hover { transform: translateY(-2px); box-shadow: 0 0.9cqw 1.8cqw rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.3); }
 .hero__booklink {
   left: 78.57%; translate: -50% 0; top: var(--r-booklink-y); width: max(var(--r-booklink-w), 11rem); padding: 4px 0;
-  text-align: center; white-space: nowrap; font-size: max(13px, 1.1cqw); color: var(--ivory-dim); text-decoration-thickness: 1px;
+  text-align: center; white-space: nowrap; font-weight: 300; font-size: max(13px, 1.1cqw); color: var(--ivory-dim); text-decoration-thickness: 1px;
 }
 .hero__booklink:hover { color: var(--ivory); }
 
