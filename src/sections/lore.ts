@@ -16,7 +16,9 @@ export function initLore(tier: Tier): void {
   const scrollTrigger = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
   for (const [sel, y] of LAYERS) gsap.to(sec.querySelector(sel), { yPercent: y * k, ease: 'none', scrollTrigger });
 
-  // Saltjaw hauls itself ~40px up over the ledge; mid-crossing its claws sit on the edge, as composed.
-  const climber = sec.querySelector('.lore__climber');
-  gsap.fromTo(climber, { y: 20 }, { y: -20, ease: 'none', scrollTrigger: { trigger: climber, start: 'top bottom', end: 'bottom top', scrub: true } });
+  // Saltjaw hauls itself 40px up as the edge rises into view, then rests with its ledge line exactly on the edge.
+  gsap.fromTo(sec.querySelector('.lore__climber'), { y: 40 }, {
+    y: 0, ease: 'none',
+    scrollTrigger: { trigger: sec, start: 'bottom bottom', end: 'bottom 60%', scrub: true },
+  });
 }

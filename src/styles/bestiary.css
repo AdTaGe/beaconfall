@@ -24,8 +24,11 @@
 
 /* ---- dossiers ---- */
 .bestiary__pin { container-type: inline-size; overflow: clip; }
-html[data-tier='full'] .bestiary__track { display: flex; width: max-content; }
-html[data-tier='full'] .dossier { width: 100cqw; flex: none; }
+/* horizontal track only where the pin runs (bestiary.ts uses the same query) */
+@media (min-width: 769px) {
+  html[data-tier='full'] .bestiary__track { display: flex; width: max-content; }
+  html[data-tier='full'] .dossier { width: 100cqw; flex: none; }
+}
 
 .dossier {
   --rule-y: max(12svh, 5.5rem);
