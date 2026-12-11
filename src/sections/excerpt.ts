@@ -18,7 +18,9 @@ export function initExcerpt(tier: Tier): void {
   helper.hidden = false;
   sec.classList.add('is-lamp');
 
-  let pinned = sessionStorage.getItem(KEY) === '1';
+  // storage throws in some privacy modes; then the toggle just doesn't persist
+  const store = (f: () => unknown) => { try { return f(); } catch { return null; } };
+  let pinned = store(() => sessionStorage.getItem(KEY)) === '1';
   let keyboard = false; // keyboard readers never steer the lamp, so they get the lit page
   const sync = () => {
     sec.classList.toggle('is-lit', pinned || keyboard);
@@ -26,11 +28,12 @@ export function initExcerpt(tier: Tier): void {
   };
   toggle.addEventListener('click', () => {
     pinned = !pinned;
-    if (pinned) sessionStorage.setItem(KEY, '1');
-    else sessionStorage.removeItem(KEY);
+    store(() => (pinned ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY)));
     sync();
   });
-  addEventListener('keydown', (e) => NAV_KEYS.has(e.key) && !keyboard && ((keyboard = true), sync()));
+  // only keys pressed while the page is on screen: arrowing through other sections leaves the lamp alone
+  const onScreen = () => { const r = sec.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+  addEventListener('keydown', (e) => NAV_KEYS.has(e.key) && !keyboard && onScreen() && ((keyboard = true), sync()));
   sec.addEventListener('focusin', (e) => (e.target as Element).matches(':focus-visible') && ((keyboard = true), sync()));
 
   // lamp position in .read__body coordinates; it rests on the opening line until the reader picks it up
