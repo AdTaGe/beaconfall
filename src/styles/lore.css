@@ -1,0 +1,71 @@
+/* Lore: sky, city, fog and rocks drift at different rates behind fixed text; Saltjaw climbs over the bottom edge. */
+.lore {
+  position: relative; z-index: 2; /* the climber hangs over the Bestiary below */
+  padding: clamp(6rem, 10vw, 10rem) var(--pad-x) 44vw;
+  background: var(--ground);
+}
+/* the ledge: a debossed line on the section edge, the same foil rule as the hero */
+.lore::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 2;
+  background: linear-gradient(rgb(88 90 73), rgb(88 90 73) 50%, rgb(70 72 55) 50%);
+  box-shadow: 0 -1px 0 rgb(15 24 17), 0 1px 0 rgb(15 24 17);
+}
+
+.lore__scene { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.lore__scene > img { position: absolute; display: block; max-width: none; }
+/* night falls over the top so the text keeps its contrast; the comet still shows through */
+.lore__scene::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(var(--ground) 0, rgb(12 20 20 / 0.86) 22%, rgb(12 20 20 / 0.55) 44%, transparent 62%);
+}
+.lore__sky { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.lore__city { right: -1vw; bottom: 7vw; width: 62vw; height: auto; filter: brightness(0.9); }
+.lore__fog {
+  left: 0; bottom: 3vw; width: 100%; height: auto; opacity: 0.6;
+  -webkit-mask-image: linear-gradient(transparent, #000 50%); mask-image: linear-gradient(transparent, #000 50%);
+}
+.lore__rocks { left: 0; bottom: -5vw; width: 100%; height: auto; } /* overhang so the upward drift never opens a gap */
+
+.lore__text { position: relative; z-index: 1; }
+.lore h2 {
+  font-size: clamp(2.8rem, 6.4vw, 7.5rem); line-height: 0.95; text-transform: uppercase;
+  color: var(--brass); letter-spacing: 0.01em; max-width: 11em;
+}
+.lore__deck {
+  margin: 1.1rem 0 0; color: var(--ivory-dim); font-size: 1.05rem;
+  font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-weight: 400;
+}
+.lore__beats {
+  list-style: none; margin: clamp(2.5rem, 5vw, 4.5rem) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3.5rem);
+  max-width: 88rem;
+}
+.lore__beats li {
+  padding-top: 1.1rem;
+  background: linear-gradient(rgb(88 90 73), rgb(88 90 73) 1px, rgb(15 24 17) 1px, rgb(15 24 17) 2px, transparent 2px) top / 100% 2px no-repeat;
+}
+.lore__beats p { margin: 0; font-size: clamp(1rem, 1.12vw, 1.15rem); line-height: 1.62; color: var(--ivory); }
+.lore__beats strong {
+  display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--brass-light);
+  font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 1.15em;
+}
+
+/* the cutout's own ledge line sits 29.9% down its height; park that line on the section edge */
+.lore__climber {
+  --w: 25vw;
+  position: absolute; z-index: 3; right: 8vw; width: var(--w); height: auto;
+  bottom: calc(var(--w) * -1173 / 1400 * 0.701);
+  pointer-events: none; filter: brightness(0.86);
+  -webkit-mask-image: linear-gradient(#000 52%, transparent 94%); mask-image: linear-gradient(#000 52%, transparent 94%);
+}
+
+@media (max-width: 768px) {
+  .lore { padding: 5rem 6vw 96vw; }
+  .lore__scene::after { background: linear-gradient(var(--ground) 0, rgb(12 20 20 / 0.88) 55%, transparent 78%); }
+  .lore__beats { grid-template-columns: 1fr; gap: 2rem; }
+  .lore__beats p { font-size: 1.05rem; }
+  .lore__city { right: -34vw; bottom: 16vw; width: 140vw; }
+  .lore__fog { width: 200%; left: -50%; bottom: 8vw; }
+  .lore__rocks { left: -30vw; width: 170vw; bottom: -8vw; }
+  .lore__climber { --w: 46vw; right: 2vw; }
+}

@@ -1,0 +1,127 @@
+/* Bestiary: night bookcloth ground, brass names, creatures layered behind, over and across the type. */
+.bestiary { position: relative; z-index: 1; background: var(--ground) url('/img/ground.webp') repeat; }
+
+.bestiary__intro {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4vw;
+  padding: 19vw var(--pad-x) 5vw; /* room for Saltjaw hanging off the ledge above */
+}
+.bestiary__head { grid-column: 1 / -1; position: relative; font-size: clamp(5rem, 17vw, 18rem); }
+.bestiary__head h2 {
+  position: relative; z-index: 1; font-size: 1em; line-height: 0.9; text-transform: uppercase;
+  color: var(--brass); letter-spacing: 0.02em;
+}
+/* layer play 2: z above the heading, fingertips reaching into the caps */
+.bestiary__hands {
+  position: absolute; z-index: 2; left: 0.62em; top: -0.98em; width: 2.75em; height: auto;
+  pointer-events: none; filter: brightness(0.78) saturate(0.85);
+  -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%);
+}
+.bestiary__deck {
+  margin: 2.2rem 0 0; color: var(--ivory-dim); font-size: 1.05rem;
+  font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-weight: 400; text-wrap: balance;
+}
+.bestiary__legend { margin: 2.2rem 0 0; max-width: 34rem; color: var(--ivory); font-size: 1.05rem; }
+
+/* ---- dossiers ---- */
+.bestiary__pin { container-type: inline-size; overflow: clip; }
+html[data-tier='full'] .bestiary__track { display: flex; width: max-content; }
+html[data-tier='full'] .dossier { width: 100cqw; flex: none; }
+
+.dossier {
+  --rule-y: max(12svh, 5.5rem);
+  position: relative; isolation: isolate; overflow: clip;
+  height: 100svh; min-height: 640px;
+}
+.dossier:focus-visible { outline-offset: -6px; }
+.dossier > * { position: absolute; margin: 0; }
+
+.dossier__rule {
+  left: var(--pad-x); right: var(--pad-x); top: var(--rule-y); height: 2px;
+  background: linear-gradient(rgb(88 90 73), rgb(88 90 73) 50%, rgb(70 72 55) 50%);
+  box-shadow: 0 -1px 0 rgb(15 24 17), 0 1px 0 rgb(15 24 17);
+  transition: background 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+.dossier__no {
+  left: var(--pad-x); top: calc(var(--rule-y) - 2.1rem);
+  color: var(--ivory-dim); font-size: 1rem; letter-spacing: 0.14em; font-variant-numeric: tabular-nums lining-nums;
+}
+.dossier__no span { transition: color 0.6s var(--ease-out); }
+/* live now: only the dossier in view carries tide */
+.dossier.is-live .dossier__rule { background: var(--tide); box-shadow: 0 1px 0 rgb(15 24 17); height: 1px; }
+.dossier.is-live .dossier__no span { color: var(--tide); }
+
+.dossier__name {
+  z-index: 2; left: var(--pad-x); top: 24svh; font-family: var(--font-display); font-weight: 400;
+  font-size: 11cqw; line-height: 0.86; text-transform: uppercase; color: var(--brass); letter-spacing: 0.01em;
+  white-space: nowrap; pointer-events: none;
+}
+.dossier__img {
+  z-index: 3; height: auto; max-width: none; pointer-events: none; filter: brightness(0.84) contrast(1.04);
+  -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent);
+}
+.dossier__body {
+  z-index: 2; left: var(--pad-x); bottom: 8svh; width: min(31rem, 34cqw);
+  padding-top: 1.3rem;
+  background: linear-gradient(rgb(88 90 73), rgb(88 90 73) 1px, rgb(15 24 17) 1px, rgb(15 24 17) 2px, transparent 2px) top / 100% 2px no-repeat;
+}
+.dossier dl { display: grid; gap: 0.5rem; margin: 0 0 1.4rem; }
+.dossier dl > div { display: grid; grid-template-columns: 5.2rem 1fr; gap: 1rem; align-items: baseline; }
+.dossier dt { color: var(--brass); font-weight: 500; font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: 1.08rem; }
+.dossier dd { margin: 0; color: var(--ivory); font-size: 1.02rem; line-height: 1.5; }
+.dossier blockquote {
+  margin: 0; font-size: clamp(1.15rem, 1.45cqw, 1.5rem); line-height: 1.4; color: var(--ivory); font-weight: 300;
+  text-wrap: pretty;
+}
+
+.lamps { display: inline-flex; gap: 5px; margin-right: 0.7rem; vertical-align: -4px; }
+.lamp svg { display: block; fill: none; stroke: var(--brass-deep); stroke-width: 1.2; stroke-linejoin: round; }
+.lamp.is-lit svg { stroke: var(--brass); }
+.lamp.is-lit .lamp__glass { fill: var(--brass-light); }
+
+/* ---- per creature (desktop): play 1 = name over creature, otherwise creature over name ---- */
+.dossier--tidemother .dossier__img {
+  z-index: 1; right: 2cqw; top: 0; width: auto; height: 100%; filter: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent); mask-image: radial-gradient(closest-side, #000 58%, transparent);
+}
+.dossier--tidemother .dossier__name { top: 30svh; text-shadow: 0 0.02em 0.12em rgb(0 0 0 / 0.55); }
+
+.dossier--gaunt-choir .dossier__img { right: 15cqw; bottom: 0; height: 92svh; width: auto; }
+.dossier--gaunt-choir .dossier__name { top: 34svh; }
+
+/* play 2: wings over the name and across the top of the field notes */
+.dossier--wickmoth .dossier__img { right: 3cqw; top: 28svh; width: 62cqw; }
+.dossier--wickmoth .dossier__name { top: 20svh; font-size: 14cqw; }
+.dossier--wickmoth .dossier__body { left: 42cqw; padding-top: 3.2rem; }
+
+.dossier--saltjaw .dossier__img { left: 7cqw; bottom: 0; height: 84svh; width: auto; }
+.dossier--saltjaw .dossier__name { left: auto; right: var(--pad-x); top: 26svh; font-size: 14cqw; }
+.dossier--saltjaw .dossier__body { left: auto; right: var(--pad-x); }
+
+.dossier--hollow-warden .dossier__img { right: 8cqw; bottom: 0; height: 92svh; width: auto; }
+.dossier--hollow-warden .dossier__name { top: 22svh; font-size: 9.5cqw; }
+
+.dossier--rustcrown .dossier__img { z-index: 1; right: 3cqw; bottom: 5svh; width: 58cqw; filter: brightness(0.62) saturate(0.8); }
+.dossier--rustcrown .dossier__name { top: 36svh; font-size: 14cqw; text-shadow: 0 0.02em 0.12em rgb(0 0 0 / 0.55); }
+
+/* ---- mobile: stacked, creature above its name block ---- */
+@media (max-width: 768px) {
+  .bestiary__intro { grid-template-columns: 1fr; padding: 40vw 6vw 3rem; }
+  .bestiary__head { font-size: 22vw; }
+  .bestiary__hands { left: 0.05em; width: 2.2em; top: -0.72em; }
+  .bestiary__deck { margin-top: 1.6rem; }
+  .bestiary__legend { margin-top: 1rem; }
+
+  .dossier { --rule-y: 3.5rem; height: auto; min-height: 0; display: flex; flex-direction: column; padding: 5rem 6vw 4rem; }
+  .dossier > * { position: relative; }
+  .dossier__rule, .dossier__no { position: absolute; }
+  .dossier__no { left: 6vw; }
+  .dossier__rule { left: 6vw; right: 6vw; }
+  .dossier .dossier__img {
+    inset: auto; width: 100%; height: 78vw; object-fit: contain; translate: none;
+  }
+  .dossier .dossier__name {
+    inset: auto; margin-top: -10vw; font-size: 15vw; white-space: normal; line-height: 0.9;
+  }
+  .dossier .dossier__body { inset: auto; width: auto; margin-top: 1.6rem; padding-top: 1.3rem; }
+  .dossier--wickmoth .dossier__img { height: auto; }
+}

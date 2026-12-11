@@ -5,11 +5,20 @@ import '@fontsource/spectral/500.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/hero.css';
+import './styles/lore.css';
+import './styles/bestiary.css';
 import { getQualityTier, readEnv } from './lib/quality';
+import { initMotion } from './lib/motion';
+import { initLore } from './sections/lore';
+import { initBestiary } from './sections/bestiary';
 
 document.documentElement.classList.add('js');
 const tier = getQualityTier(readEnv());
 document.documentElement.dataset.tier = tier;
+
+const { lenis } = initMotion(tier);
+initLore(tier);
+initBestiary(tier, lenis);
 
 const heroCanvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
 if (tier === 'full' && heroCanvas) {
