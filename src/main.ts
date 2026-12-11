@@ -16,10 +16,15 @@ if (tier === 'full' && heroCanvas) {
   // code-split: lite/static never download three
   import('./scenes/hero-scene')
     .then(({ createHeroScene }) => {
-      const scene = createHeroScene(heroCanvas, { tier });
       const hero = document.getElementById('hero')!;
+      let heroH = hero.offsetHeight;
+      const ro = new ResizeObserver(() => (heroH = hero.offsetHeight));
       // shortcut: plain scroll listener, swap for Lenis when it lands
-      const onScroll = () => scene.setScroll(scrollY / hero.offsetHeight);
+      const onScroll = () => scene.setScroll(scrollY / heroH);
+      const scene = createHeroScene(heroCanvas, {
+        onFallback: () => (removeEventListener('scroll', onScroll), ro.disconnect()),
+      });
+      ro.observe(hero);
       addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     })

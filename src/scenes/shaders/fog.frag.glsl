@@ -17,7 +17,7 @@ void main() {
   vec2 p = vec2(vUv.x, 1.0 - vUv.y) * uRes;
   vec2 q = p / uRes.y * 2.6;
   float t = uTime * 0.03;
-  float n = fbm(q + vec2(t, t * 0.35) + 0.8 * fbm(q * 0.6 - vec2(t * 0.6, 0.0)));
+  float n = fbm(q + vec2(t, t * 0.35) + 0.8 * noise(q * 0.6 - vec2(t * 0.6, 0.0))); // 6 noise octaves per pixel in total
 
   float cone = beamCone(p);
   float y = p.y / uRes.y;

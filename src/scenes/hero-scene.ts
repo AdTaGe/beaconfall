@@ -2,7 +2,6 @@ import {
   BufferAttribute, BufferGeometry, Camera, CustomBlending, Mesh, NoBlending, OneFactor, OneMinusSrcAlphaFactor,
   PlaneGeometry, Points, Scene, ShaderMaterial, TextureLoader, Vector2, Vector4, WebGLRenderer,
 } from 'three';
-import type { Tier } from '../lib/quality';
 import beamGlsl from './shaders/beam.glsl?raw';
 import creatureFrag from './shaders/creature.frag.glsl?raw';
 import fogFrag from './shaders/fog.frag.glsl?raw';
@@ -43,13 +42,26 @@ function measure(img: HTMLImageElement, origin: DOMRect) {
   return { box: [x, y, r.width, r.height], art: [x + (r.width - w) * px, y + (r.height - h) * py, w, h] };
 }
 
-export function createHeroScene(canvas: HTMLCanvasElement, _opts: { tier: Tier }) {
-  const hero = canvas.parentElement!;
-  const creatureImg = hero.querySelector<HTMLImageElement>('.hero__plate--creature')!;
-  const lighthouse = hero.querySelector<HTMLImageElement>('.hero__plate--lighthouse')!;
+type Opts = { onFallback?: () => void };
+
+export function createHeroScene(canvas: HTMLCanvasElement, opts: Opts = {}) {
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+  try {
+    return setup(canvas, renderer, opts);
+  } catch (e) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw e;
+  }
+}
+
+function setup(canvas: HTMLCanvasElement, renderer: WebGLRenderer, opts: Opts) {
+  const stage = canvas.parentElement!; // canvas and plates share this box; measure against it
+  const hero = canvas.closest<HTMLElement>('.hero')!; // the stage is pointer-events: none, so listen here
+  const creatureImg = stage.querySelector<HTMLImageElement>('.hero__plate--creature')!;
+  const lighthouse = stage.querySelector<HTMLImageElement>('.hero__plate--lighthouse')!;
   const root = document.documentElement;
 
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = true;
 
@@ -118,7 +130,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, _opts: { tier: Tier }
   let scroll = 0;
   let base = { box: [0, 0, 0, 0], art: [0, 0, 0, 0] };
   function layout() {
-    const r = hero.getBoundingClientRect();
+    const r = stage.getBoundingClientRect();
     W = r.width;
     H = r.height;
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
@@ -142,7 +154,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, _opts: { tier: Tier }
 
   // pointer
   const onMove = (e: PointerEvent) => {
-    const r = hero.getBoundingClientRect();
+    const r = stage.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     pointerIn = true;
@@ -203,18 +215,28 @@ export function createHeroScene(canvas: HTMLCanvasElement, _opts: { tier: Tier }
   };
   const onLost = () => {
     fallback();
+    dispose(true);
+  };
+  const fail = () => {
+    fallback();
     dispose();
   };
   function fallback() {
     root.classList.remove('has-webgl');
     canvas.hidden = true;
+    opts.onFallback?.();
   }
 
   const loader = new TextureLoader();
-  const textures = [creatureImg.currentSrc || creatureImg.src, '/img/tidemother-depth.webp'].map((src) => loader.loadAsync(src));
-  Promise.all(textures)
-    .then(([color, depth]) => {
-      if (disposed) return color.dispose(), depth.dispose();
+  const srcs = [creatureImg.currentSrc || creatureImg.src, `${import.meta.env.BASE_URL}img/tidemother-depth.webp`];
+  Promise.allSettled(srcs.map((src) => loader.loadAsync(src)))
+    .then((results) => {
+      const [color, depth] = results.map((r) => (r.status === 'fulfilled' ? r.value : null));
+      if (disposed || !color || !depth) {
+        color?.dispose();
+        depth?.dispose();
+        return disposed || fail();
+      }
       for (const t of [color, depth]) t.flipY = false;
       creatureMat.uniforms.uColor.value = color;
       creatureMat.uniforms.uDepth.value = depth;
@@ -226,7 +248,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, _opts: { tier: Tier }
       ready = true;
       sync();
     })
-    .catch(onLost);
+    .catch(fail);
 
   hero.addEventListener('pointermove', onMove);
   hero.addEventListener('pointerleave', onLeave);
@@ -235,7 +257,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, _opts: { tier: Tier }
   canvas.addEventListener('webglcontextlost', onLost);
   io.observe(hero);
 
-  function dispose() {
+  function dispose(contextLost = false) {
     if (disposed) return;
     disposed = true;
     sync();
@@ -249,6 +271,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, _opts: { tier: Tier }
     creatureMat.uniforms.uColor.value?.dispose();
     creatureMat.uniforms.uDepth.value?.dispose();
     for (const d of [quad, dustGeo, creatureMat, fogMat, dustMat, renderer]) d.dispose();
+    if (!contextLost) renderer.forceContextLoss(); // release the GL context now, not at GC
   }
 
   return {
@@ -256,9 +279,6 @@ export function createHeroScene(canvas: HTMLCanvasElement, _opts: { tier: Tier }
       scroll = Math.min(1, Math.max(0, p));
       applyScroll();
     },
-    dispose() {
-      fallback();
-      dispose();
-    },
+    dispose: fail,
   };
 }
