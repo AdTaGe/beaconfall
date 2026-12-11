@@ -166,8 +166,93 @@
         </div>
       </div>
     </section>
-    <section id="books" class="panel" aria-labelledby="books-h"><h2 id="books-h">The Books</h2></section>
-    <section id="read" class="panel" aria-labelledby="read-h"><h2 id="read-h">Read by lamplight</h2></section>
+    <section id="books" class="books" aria-labelledby="books-h">
+      <header class="books__head">
+        <h2 id="books-h">The Books</h2>
+        <p class="books__deck">Three books · Fiction</p>
+      </header>
+      <div class="books__list">
+        <article class="book" aria-labelledby="book-1-h">
+          <div class="book__cover"><img src="/img/cover-1.webp" srcset="/img/cover-1-520.webp 520w, /img/cover-1.webp 1000w" sizes="(max-width: 599px) 68vw, (max-width: 1023px) 34vw, 24vw" width="1000" height="1506" alt="Cover of The Last Lamp: a lit lighthouse rising out of green fog." loading="lazy"></div>
+          <div class="book__body">
+            <h3 id="book-1-h"><span class="book__no">Book I</span> The Last Lamp</h3>
+            <p class="book__desc">Ilse Varo keeps the lamp at Fallen Cape, the smallest Beacon on the coast. When the supply boat stops coming and the oil runs low, she has eleven nights to decide which houses go dark first.</p>
+            <fieldset class="editions">
+              <legend>Editions</legend>
+              <div class="editions__opts">
+                <label><input type="radio" name="ed-the-last-lamp" value="hardcover" checked aria-describedby="n-1-hardcover"><span>Hardcover</span></label>
+                <label><input type="radio" name="ed-the-last-lamp" value="deluxe" aria-describedby="n-1-deluxe"><span>Deluxe</span></label>
+                <label><input type="radio" name="ed-the-last-lamp" value="ebook" aria-describedby="n-1-ebook"><span>eBook</span></label>
+              </div>
+              <p class="editions__note" id="n-1-hardcover" data-ed="hardcover">Clothbound, foil-stamped.</p>
+              <p class="editions__note" id="n-1-deluxe" data-ed="deluxe">Sprayed edges, ribbon marker, fold-out map of the Beacon Coast.</p>
+              <p class="editions__note" id="n-1-ebook" data-ed="ebook">The same book, without the cloth.</p>
+            </fieldset>
+            <a class="btn" data-order="the-last-lamp" href="https://shop.beaconfall.example/the-last-lamp/hardcover">Order the hardcover</a>
+          </div>
+        </article>
+        <article class="book" aria-labelledby="book-2-h">
+          <div class="book__cover"><img src="/img/cover-2.webp" srcset="/img/cover-2-520.webp 520w, /img/cover-2.webp 1000w" sizes="(max-width: 599px) 68vw, (max-width: 1023px) 34vw, 24vw" width="1000" height="1506" alt="Cover of Tidewalkers: lantern-bearers walk a drowned causeway while a scaled creature rises from the sea beside them." loading="lazy"></div>
+          <div class="book__body">
+            <h3 id="book-2-h"><span class="book__no">Book II</span> Tidewalkers</h3>
+            <p class="book__desc">Some people can walk into the Tide and come back. The Beacons call them saints until they need one. Ilse follows a line of them out along the drowned causeway to find where the fog begins.</p>
+            <fieldset class="editions">
+              <legend>Editions</legend>
+              <div class="editions__opts">
+                <label><input type="radio" name="ed-tidewalkers" value="hardcover" checked aria-describedby="n-2-hardcover"><span>Hardcover</span></label>
+                <label><input type="radio" name="ed-tidewalkers" value="deluxe" aria-describedby="n-2-deluxe"><span>Deluxe</span></label>
+                <label><input type="radio" name="ed-tidewalkers" value="ebook" aria-describedby="n-2-ebook"><span>eBook</span></label>
+              </div>
+              <p class="editions__note" id="n-2-hardcover" data-ed="hardcover">Clothbound, foil-stamped.</p>
+              <p class="editions__note" id="n-2-deluxe" data-ed="deluxe">Sprayed edges, ribbon marker, fold-out map of the Beacon Coast.</p>
+              <p class="editions__note" id="n-2-ebook" data-ed="ebook">The same book, without the cloth.</p>
+            </fieldset>
+            <a class="btn" data-order="tidewalkers" href="https://shop.beaconfall.example/tidewalkers/hardcover">Order the hardcover</a>
+          </div>
+        </article>
+        <article class="book book--forthcoming" aria-labelledby="book-3-h">
+          <div class="book__cover"><img src="/img/cover-3.webp" srcset="/img/cover-3-520.webp 520w, /img/cover-3.webp 1000w" sizes="(max-width: 599px) 68vw, (max-width: 1023px) 34vw, 24vw" width="1000" height="1506" alt="Cover of The Lantern Choir: a starved grey figure carries a lit lantern through a hall hung with lanterns." loading="lazy"></div>
+          <div class="book__body">
+            <h3 id="book-3-h"><span class="book__no">Book III</span> The Lantern Choir</h3>
+            <p class="book__status">Forthcoming</p>
+            <p class="book__desc">Something in the dark has started singing the Beacon hymns back.</p>
+            <p class="book__later">Editions announced later.</p>
+            <a class="btn btn--quiet" href="#newsletter">Notify me</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="read" class="read" aria-labelledby="read-h">
+      <div class="read__frame" aria-hidden="true"></div>
+      <header class="read__head">
+        <h2 id="read-h">Read by lamplight</h2>
+        <p class="read__deck"><cite>The Last Lamp</cite> · Chapter One · “Oil”</p>
+        <p class="read__helper" hidden>Move your lamp over the page. <button class="read__toggle" type="button" aria-pressed="false">Light the whole page</button></p>
+      </header>
+      <div class="read__body">
+        <div class="read__glow" aria-hidden="true"></div>
+        <div class="read__text">
+          <p>The supply boat was nine days late when Ilse stopped counting it.</p>
+          <p>She measured the oil instead. Every morning, after the Tide went back down the rocks and the gulls started screaming at nothing, she climbed the hundred and twelve steps to the lamp room with a dipstick and a pencil and wrote the number on the wall beside the others. The wall was her mother’s idea. Her mother had said a lamp keeper should be able to see the end coming, so it couldn’t surprise her.</p>
+          <p>Eleven nights, the wall said today. Eleven if the wind stayed off the sea, nine if it didn’t.</p>
+          <p>From the gallery she could see the whole of Fallen Cape: forty-one roofs, the chapel, the smokehouse, the long grey sea wall with its iron rings. She could see the Tide too, if she looked at the right moment. It lay out on the water in the daytime like a thought someone hadn’t finished, pale and flat, a mile off. At dusk it would remember what it wanted.</p>
+          <p>Down in the harbour, Teodor was mending nets and pretending not to watch the lighthouse. Everyone in the town did that now. They watched the light the way you watch a sleeping child’s chest.</p>
+          <p>She went down to tell him, because someone had to know the number before it was too late to do anything with it.</p>
+          <p>“Nine,” she said.</p>
+          <p>He kept mending. “You said eleven yesterday.”</p>
+          <p>“Wind’s turning.”</p>
+          <p>He tied off a knot and looked at it for a long time. “Then we tell them.”</p>
+          <p>“Tell them what? That we’ll be dark by the end of the month? They know how to count.”</p>
+          <p>“Tell them we’re asking the Reach for oil.”</p>
+          <p>The Salt Reach was the nearest big Beacon, two days north along the coast road. It had eleven towers and a council, and it had stopped answering the signal lamp in the spring. Ilse didn’t bother saying so.</p>
+          <p>That night the Tide came in early. She heard it before she saw it, the way you always did: the gulls going quiet, then the dogs, then a soft wet sound against the sea wall like many hands trying the stones for a way up. She lit the lamp at the first green on the water and stood in the lamp room with her back to the glass, feeling the heat of it on her neck, and listened to Fallen Cape not sleeping.</p>
+          <p>Somewhere below, something with claws found the top of the wall and waited there, just outside the light.</p>
+        </div>
+      </div>
+      <p class="read__source">From <cite>The Last Lamp</cite> by Oren Hale. Fictional work; excerpt written for this site.</p>
+      <!-- layer play 4: the Hollow Warden hooks its claw over the page's right edge, just outside the light -->
+      <img class="read__warden" src="/img/warden-cling.webp" srcset="/img/warden-cling-500.webp 500w, /img/warden-cling.webp 900w" sizes="(max-width: 768px) 38vw, 22vw" width="900" height="1451" alt="" loading="lazy">
+    </section>
     <section id="coast" class="panel" aria-labelledby="coast-h"><h2 id="coast-h">The Beacon Coast</h2></section>
     <section id="newsletter" class="panel" aria-labelledby="newsletter-h"><h2 id="newsletter-h">Keep the lamp lit</h2></section>
   </main>

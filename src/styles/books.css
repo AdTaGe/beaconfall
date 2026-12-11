@@ -1,0 +1,102 @@
+/* The Books: three covers on cloth, each with its edition choice and an engraved brass order plate. */
+.books {
+  position: relative; padding: clamp(5rem, 9vw, 9rem) var(--pad-x) clamp(5rem, 9vw, 8rem);
+  background: var(--ground-lift);
+}
+.books h2, .read h2 {
+  font-size: clamp(2.8rem, 5.6vw, 6rem); line-height: 0.95; text-transform: uppercase;
+  color: var(--brass); letter-spacing: 0.01em;
+}
+.books__deck, .read__deck {
+  margin: 1.1rem 0 0; color: var(--ivory-dim); font-size: 1.05rem;
+  font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-weight: 400;
+}
+.books__list {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4.5rem);
+  margin-top: clamp(3rem, 5vw, 5rem);
+}
+
+.book { display: flex; flex-direction: column; }
+.book__cover { position: relative; aspect-ratio: 1000 / 1506; transition: transform 0.6s var(--ease-out); transform-origin: 0 50%; }
+.book__cover img {
+  display: block; width: 100%; height: 100%; border-radius: 1px 3px 3px 1px;
+  box-shadow: 0 1.4rem 2.6rem -0.6rem rgb(0 0 0 / 0.7), 0 0.3rem 0.6rem rgb(0 0 0 / 0.45);
+}
+/* the spine: a dark crease, then a thin catch of light where the board hinges */
+.book__cover::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.1) 1.6%, rgb(255 236 200 / 0.18) 2.6%, transparent 4%, transparent 96%, rgb(0 0 0 / 0.2));
+}
+html[data-tier='full'] .book__cover:hover { transform: perspective(1400px) rotateY(-3deg); }
+
+.book__body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding-top: 2rem; }
+.book h3 {
+  margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.9rem, 2.4vw, 2.6rem); line-height: 1; color: var(--brass-light); letter-spacing: 0.01em;
+}
+.book__no {
+  display: block; margin-bottom: 0.55rem; font-family: var(--font-text); font-size: 1rem; font-weight: 500;
+  font-variant-caps: all-small-caps; letter-spacing: 0.14em; color: var(--brass);
+}
+.book__desc { margin: 1rem 0 0; font-size: 1.05rem; line-height: 1.6; color: var(--ivory); max-width: 34em; }
+.book__status, .book__later { margin: 0.8rem 0 0; font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-weight: 400; color: var(--ivory-dim); }
+.book__status { color: var(--tide); }
+
+/* Edition choice: a recessed brass rail; the checked option is a raised plate. */
+.editions { margin: 1.6rem 0 0; padding: 0; border: 0; min-width: 0; }
+.editions legend {
+  padding: 0; margin-bottom: 0.6rem; font-variant-caps: all-small-caps; letter-spacing: 0.12em;
+  font-weight: 400; color: var(--ivory-dim);
+}
+.editions__opts {
+  display: inline-flex; padding: 3px; border-radius: 4px; background: rgb(6 12 12 / 0.6);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6), 0 1px 0 rgb(88 90 73 / 0.5);
+}
+.editions label { position: relative; cursor: pointer; }
+.editions input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.editions label span {
+  display: block; padding: 0.5rem 1rem; border-radius: 3px; font-size: 0.98rem; font-weight: 400; color: var(--ivory-dim);
+  transition: color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+.editions label:hover span { color: var(--ivory); }
+.editions input:checked + span {
+  color: var(--brass-light); background: var(--cloth);
+  box-shadow: inset 0 0 0 1px rgb(193 156 97 / 0.55), 0 1px 2px rgb(0 0 0 / 0.5);
+}
+.editions input:focus-visible + span { outline: 2px solid var(--brass-light); outline-offset: 3px; }
+.editions__note { display: none; margin: 0.8rem 0 0; font-size: 0.98rem; font-style: italic; color: var(--ivory-dim); }
+.editions:has([value='hardcover']:checked) [data-ed='hardcover'],
+.editions:has([value='deluxe']:checked) [data-ed='deluxe'],
+.editions:has([value='ebook']:checked) [data-ed='ebook'] { display: block; }
+
+/* engraved brass plate, the hero CTA's language at reading size */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  margin-top: auto; min-height: 3.1rem; padding: 0 1.6rem;
+  font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  color: var(--ground); background: linear-gradient(180deg, var(--brass-light), var(--brass) 55%, var(--brass-deep));
+  border: 1px solid var(--brass-light); border-radius: 3px;
+  box-shadow: 0 0.5rem 1.1rem rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+.btn::before {
+  content: ''; position: absolute; inset: 4px; border: 1px solid rgb(74 50 18 / 0.55); border-radius: 2px;
+  box-shadow: 0 1px 0 rgb(255 240 200 / 0.3), inset 0 1px 0 rgb(255 240 200 / 0.3); pointer-events: none;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0.7rem 1.4rem rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.3); }
+.btn--quiet { color: var(--brass-light); background: transparent; border-color: var(--brass); box-shadow: none; }
+.btn--quiet::before { border-color: rgb(193 156 97 / 0.3); box-shadow: none; }
+.btn--quiet:hover { box-shadow: none; background: rgb(193 156 97 / 0.08); }
+.book__body > :nth-last-child(2) { margin-bottom: 2rem; } /* the plate sits on one baseline across the row */
+
+@media (max-width: 1023px) {
+  .books__list { grid-template-columns: 1fr; gap: 4.5rem; }
+  .book { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.5rem; }
+  .book__body { padding-top: 0.4rem; }
+}
+@media (max-width: 599px) {
+  .book { grid-template-columns: 1fr; gap: 0; }
+  .book__cover { width: 68vw; justify-self: center; }
+  .book__body { padding-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .book__cover, .btn { transition: none; } }
