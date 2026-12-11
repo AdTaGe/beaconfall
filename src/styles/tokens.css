@@ -1,0 +1,16 @@
+:root {
+  --ground: #0c1414;
+  --ground-lift: #101e1e;
+  --cloth: #17231f;
+  --brass: #c19c61;
+  --brass-deep: #9c7947;
+  --brass-light: #e7c285;
+  --ivory: #e5e6da;
+  --ivory-dim: #a0a79e;
+  --tide: #8fe0c4;
+
+  --font-display: 'Instrument Serif', serif;
+  --font-text: 'Spectral', Georgia, serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad-x: 4.76vw;
+}

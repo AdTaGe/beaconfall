@@ -1,0 +1,29 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); color-scheme: dark; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ivory);
+  font-family: var(--font-text);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
+::selection { background: var(--brass); color: var(--ground); }
+html { scrollbar-color: var(--brass-deep) var(--ground); }
+h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; }
+
+.skip {
+  position: fixed; left: 1rem; top: 1rem; z-index: 100;
+  padding: 0.6rem 1rem; background: var(--brass-light); color: var(--ground);
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.panel { padding: clamp(5rem, 12vw, 9rem) var(--pad-x); background: var(--ground-lift); }
+.panel:nth-of-type(even) { background: var(--ground); }
+.panel h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); text-transform: uppercase; color: var(--brass); letter-spacing: 0.01em; }
+.foot { padding: 3rem var(--pad-x); background: var(--ground); color: var(--ivory-dim); font-size: 0.95rem; }

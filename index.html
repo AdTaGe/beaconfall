@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEACONFALL — A series by Oren Hale</title>
+  <meta name="description" content="When the lamp dies, the city falls. BEACONFALL, a dark fantasy series by Oren Hale (a work of fiction).">
+  <meta name="theme-color" content="#0c1414">
+  <link rel="icon" href="data:,">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#read">Skip to chapter one</a>
+
+  <section id="hero" class="hero" aria-labelledby="hero-title">
+    <div class="hero__ground" aria-hidden="true"></div>
+    <img class="hero__plate hero__plate--creature" src="/img/tidemother.webp" srcset="/img/tidemother-900.webp 900w, /img/tidemother.webp 1600w" sizes="48vw" width="1600" height="1600" alt="" fetchpriority="high">
+    <div class="hero__beam" aria-hidden="true"></div>
+    <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true" hidden></canvas>
+    <img class="hero__fog" src="/img/fog.webp" srcset="/img/fog-1200.webp 1200w, /img/fog.webp 2400w" sizes="100vw" width="2400" height="1029" alt="" fetchpriority="high">
+    <img class="hero__plate hero__plate--lighthouse" src="/img/lighthouse.webp" srcset="/img/lighthouse-360.webp 360w, /img/lighthouse.webp 700w" sizes="14vw" width="700" height="1701" alt="" fetchpriority="high">
+
+    <h1 class="hero__title" id="hero-title"><span>Beaconfall</span></h1>
+
+    <header class="hero__header">
+      <p class="hero__wordmark"><span class="hero__wordmark-name">Beaconfall</span><span class="hero__wordmark-by">A series by Oren Hale</span></p>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="hero__nav" aria-label="Primary" data-open="false">
+        <ul>
+          <li><a href="#tide">The Tide</a></li>
+          <li><a href="#bestiary">Bestiary</a></li>
+          <li><a href="#books">The Books</a></li>
+          <li><a href="#read">Read</a></li>
+          <li><a href="#coast">The Coast</a></li>
+        </ul>
+      </nav>
+      <hr class="hero__rule">
+    </header>
+
+    <div class="hero__cta-block">
+      <p class="hero__tagline">When the lamp dies, the city falls.</p>
+      <a class="hero__cta" href="#read">Read chapter one</a>
+      <a class="hero__booklink" href="#books">Book I — The Last Lamp</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="tide" class="panel" aria-labelledby="tide-h"><h2 id="tide-h">The night the Tide came</h2></section>
+    <section id="bestiary" class="panel" aria-labelledby="bestiary-h"><h2 id="bestiary-h">Bestiary</h2></section>
+    <section id="books" class="panel" aria-labelledby="books-h"><h2 id="books-h">The Books</h2></section>
+    <section id="read" class="panel" aria-labelledby="read-h"><h2 id="read-h">Read by lamplight</h2></section>
+    <section id="coast" class="panel" aria-labelledby="coast-h"><h2 id="coast-h">The Beacon Coast</h2></section>
+    <section id="newsletter" class="panel" aria-labelledby="newsletter-h"><h2 id="newsletter-h">Keep the lamp lit</h2></section>
+  </main>
+  <footer class="foot"><p>BEACONFALL is a work of fiction.</p></footer>
+</body>
+</html>

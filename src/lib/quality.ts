@@ -1,0 +1,24 @@
+export type Tier = 'full' | 'lite' | 'static';
+type Env = { reducedMotion: boolean; coarsePointer: boolean; width: number; cores: number; webgl: boolean };
+
+export function getQualityTier(e: Env): Tier {
+  if (e.reducedMotion) return 'static';
+  if (e.coarsePointer || e.width <= 900 || e.cores <= 4 || !e.webgl) return 'lite';
+  return 'full';
+}
+
+export function readEnv(): Parameters<typeof getQualityTier>[0] {
+  let webgl = false;
+  try {
+    webgl = !!document.createElement('canvas').getContext('webgl');
+  } catch {
+    /* no webgl */
+  }
+  return {
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    coarsePointer: matchMedia('(pointer: coarse)').matches,
+    width: innerWidth,
+    cores: navigator.hardwareConcurrency || 4,
+    webgl,
+  };
+}
