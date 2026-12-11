@@ -10,7 +10,9 @@ export function getQualityTier(e: Env): Tier {
 export function readEnv(): Parameters<typeof getQualityTier>[0] {
   let webgl = false;
   try {
-    webgl = !!document.createElement('canvas').getContext('webgl');
+    const gl = document.createElement('canvas').getContext('webgl');
+    webgl = !!gl;
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
   } catch {
     /* no webgl */
   }

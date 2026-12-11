@@ -7,6 +7,7 @@ import './styles/base.css';
 import './styles/hero.css';
 import { getQualityTier, readEnv } from './lib/quality';
 
+document.documentElement.classList.add('js');
 const tier = getQualityTier(readEnv());
 document.documentElement.dataset.tier = tier;
 
@@ -16,7 +17,7 @@ if (tier === 'full' && heroCanvas) {
   import('./scenes/hero-scene')
     .then(({ createHeroScene }) => {
       const scene = createHeroScene(heroCanvas, { tier });
-      const hero = heroCanvas.parentElement!;
+      const hero = document.getElementById('hero')!;
       // shortcut: plain scroll listener, swap for Lenis when it lands
       const onScroll = () => scene.setScroll(scrollY / hero.offsetHeight);
       addEventListener('scroll', onScroll, { passive: true });
@@ -34,5 +35,7 @@ if (toggle && nav) {
   };
   toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && set(false));
-  addEventListener('keydown', (e) => e.key === 'Escape' && (set(false), toggle.focus()));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') (set(false), toggle.focus());
+  });
 }
