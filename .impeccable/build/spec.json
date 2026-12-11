@@ -1,0 +1,863 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-11T20:33:30.209Z",
+  "comp": ".impeccable/mocks/comp-3-beam.png",
+  "warnings": [
+    "region lighthouse: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region fog: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region title: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region beam: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)",
+    "region shade: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)"
+  ],
+  "uncoveredInkCells": [
+    "B6"
+  ],
+  "compSize": {
+    "width": 1344,
+    "height": 756
+  },
+  "aspect": 1.7778,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#101e1e",
+      "coverage": 0.7355
+    },
+    {
+      "hex": "#39382b",
+      "coverage": 0.0813
+    },
+    {
+      "hex": "#9c7947",
+      "coverage": 0.0756
+    },
+    {
+      "hex": "#394e44",
+      "coverage": 0.0561
+    },
+    {
+      "hex": "#5d5135",
+      "coverage": 0.0515
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.375,
+      "strength": 0.4348
+    },
+    {
+      "y": 0.6389,
+      "strength": 0.5973
+    }
+  ],
+  "regions": [
+    {
+      "id": "ground",
+      "kind": "texture",
+      "note": "near-black green night bookcloth ground, fine weave",
+      "grid": null,
+      "box": {
+        "x": 0.2083,
+        "y": 0.1455,
+        "w": 0.0818,
+        "h": 0.1323
+      },
+      "px": {
+        "x": 280,
+        "y": 110,
+        "w": 110,
+        "h": 100
+      },
+      "aspect": 1.1,
+      "palette": [
+        {
+          "hex": "#081818",
+          "coverage": 1
+        }
+      ],
+      "detail": {
+        "energy": 1.8031
+      },
+      "medium": "raster",
+      "plate": "assets/plates/ground.png",
+      "text": null
+    },
+    {
+      "id": "tidemother",
+      "kind": "plate",
+      "note": "colossal pale membrane face of the Tidemother with one clouded eye and faint green bioluminescent seams, emerging from darkness",
+      "grid": null,
+      "box": {
+        "x": 0.3869,
+        "y": 0,
+        "w": 0.4762,
+        "h": 0.7937
+      },
+      "px": {
+        "x": 520,
+        "y": 0,
+        "w": 640,
+        "h": 600
+      },
+      "aspect": 1.0667,
+      "palette": [
+        {
+          "hex": "#0f1b1b",
+          "coverage": 0.5706
+        },
+        {
+          "hex": "#353a2c",
+          "coverage": 0.2397
+        },
+        {
+          "hex": "#566154",
+          "coverage": 0.0826
+        },
+        {
+          "hex": "#c5a163",
+          "coverage": 0.0688
+        },
+        {
+          "hex": "#5c4c30",
+          "coverage": 0.0383
+        }
+      ],
+      "detail": {
+        "energy": 15.5555
+      },
+      "medium": "raster",
+      "plate": "assets/plates/tidemother.png",
+      "text": null
+    },
+    {
+      "id": "lighthouse",
+      "kind": "plate",
+      "note": "small stone lighthouse with lit lamp room at lower left, rising out of fog",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.0893,
+        "y": 0.7011,
+        "w": 0.1302,
+        "h": 0.2989
+      },
+      "px": {
+        "x": 120,
+        "y": 530,
+        "w": 175,
+        "h": 226
+      },
+      "aspect": 0.7743,
+      "palette": [
+        {
+          "hex": "#30372e",
+          "coverage": 0.6566
+        },
+        {
+          "hex": "#be9e66",
+          "coverage": 0.1166
+        },
+        {
+          "hex": "#161b1a",
+          "coverage": 0.0906
+        },
+        {
+          "hex": "#54492f",
+          "coverage": 0.0761
+        },
+        {
+          "hex": "#2e4e43",
+          "coverage": 0.0602
+        }
+      ],
+      "detail": {
+        "energy": 6.1409
+      },
+      "medium": "raster",
+      "plate": "assets/plates/lighthouse.png",
+      "text": null
+    },
+    {
+      "id": "fog",
+      "kind": "image",
+      "note": "low green-grey fog bank across the bottom of the frame",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0,
+        "y": 0.7407,
+        "w": 1,
+        "h": 0.2593
+      },
+      "px": {
+        "x": 0,
+        "y": 560,
+        "w": 1344,
+        "h": 196
+      },
+      "aspect": 6.8571,
+      "palette": [
+        {
+          "hex": "#1a2a29",
+          "coverage": 0.7733
+        },
+        {
+          "hex": "#2a4237",
+          "coverage": 0.1431
+        },
+        {
+          "hex": "#c09d63",
+          "coverage": 0.0484
+        },
+        {
+          "hex": "#4f452f",
+          "coverage": 0.024
+        },
+        {
+          "hex": "#8f7146",
+          "coverage": 0.0113
+        }
+      ],
+      "detail": {
+        "energy": 12.6975
+      },
+      "medium": "raster",
+      "plate": "assets/plates/fog.png",
+      "text": null
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "note": "BEACONFALL in huge brass-foil condensed serif capitals cropped at both edges",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0.3598,
+        "w": 1,
+        "h": 0.2831
+      },
+      "px": {
+        "x": 0,
+        "y": 272,
+        "w": 1344,
+        "h": 214
+      },
+      "aspect": 6.2804,
+      "palette": [
+        {
+          "hex": "#0d1919",
+          "coverage": 0.4647
+        },
+        {
+          "hex": "#a37d47",
+          "coverage": 0.2039
+        },
+        {
+          "hex": "#504830",
+          "coverage": 0.1834
+        },
+        {
+          "hex": "#d3ad6f",
+          "coverage": 0.1159
+        },
+        {
+          "hex": "#252616",
+          "coverage": 0.0322
+        }
+      ],
+      "detail": {
+        "energy": 41.8239
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 203,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.5714,
+          "advTall": 0.5714,
+          "advX": null,
+          "gap": 0.064,
+          "xRatio": null,
+          "stemW": 0.1011,
+          "contrast": 1.9691,
+          "serif": 2.7501,
+          "densTall": 0.4378,
+          "densX": null,
+          "weight": 0.4378
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular",
+        "chosen": {
+          "family": "Instrument Serif",
+          "weight": 400,
+          "fontSizePx": 284,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 9,
+            "capHeightPx": 203.1,
+            "inkIsDark": true,
+            "allCaps": true,
+            "advance": 0.5614,
+            "advTall": 0.5614,
+            "advX": null,
+            "gap": 0.0616,
+            "xRatio": null,
+            "stemW": 0.0991,
+            "contrast": 1.9967,
+            "serif": 1.5957,
+            "densTall": 0.3164,
+            "densX": null,
+            "weight": 0.3164
+          },
+          "stamp": "bb7d5364b3ab"
+        }
+      }
+    },
+    {
+      "id": "wordmark",
+      "kind": "text",
+      "note": "BEACONFALL small brass wordmark with 'A SERIES BY OREN HALE' beneath",
+      "grid": null,
+      "box": {
+        "x": 0.0476,
+        "y": 0.0291,
+        "w": 0.1324,
+        "h": 0.0635
+      },
+      "px": {
+        "x": 64,
+        "y": 22,
+        "w": 178,
+        "h": 48
+      },
+      "aspect": 3.7083,
+      "palette": [
+        {
+          "hex": "#0a1412",
+          "coverage": 0.7223
+        },
+        {
+          "hex": "#b49969",
+          "coverage": 0.1035
+        },
+        {
+          "hex": "#2b2713",
+          "coverage": 0.0876
+        },
+        {
+          "hex": "#807d68",
+          "coverage": 0.0496
+        },
+        {
+          "hex": "#554c37",
+          "coverage": 0.037
+        }
+      ],
+      "detail": {
+        "energy": 39.1517
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 23.4,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.5987,
+          "advTall": 0.5987,
+          "advX": null,
+          "gap": 0.0855,
+          "xRatio": null,
+          "stemW": 0.1634,
+          "contrast": 1.6197,
+          "serif": 2.0738,
+          "densTall": 0.4655,
+          "densX": null,
+          "weight": 0.4655
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "nav",
+      "kind": "control",
+      "note": "nav links THE TIDE, BESTIARY, THE BOOKS, READ, THE COAST in ivory small caps",
+      "grid": null,
+      "box": {
+        "x": 0.6324,
+        "y": 0.045,
+        "w": 0.3214,
+        "h": 0.0317
+      },
+      "px": {
+        "x": 850,
+        "y": 34,
+        "w": 432,
+        "h": 24
+      },
+      "aspect": 18,
+      "palette": [
+        {
+          "hex": "#0d1918",
+          "coverage": 0.8049
+        },
+        {
+          "hex": "#4c4f4a",
+          "coverage": 0.1011
+        },
+        {
+          "hex": "#cbccc3",
+          "coverage": 0.0343
+        },
+        {
+          "hex": "#999a90",
+          "coverage": 0.0334
+        },
+        {
+          "hex": "#6e7267",
+          "coverage": 0.0264
+        }
+      ],
+      "detail": {
+        "energy": 48.7015
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 35,
+          "capHeightPx": 11,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.6975,
+          "advTall": 0.6975,
+          "advX": null,
+          "gap": 0.1516,
+          "xRatio": null,
+          "stemW": 0.1818,
+          "contrast": 1.2915,
+          "serif": null,
+          "densTall": 0.5335,
+          "densX": null,
+          "weight": 0.5335
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "rule",
+      "kind": "chrome",
+      "note": "thin brass horizontal rule under the header",
+      "grid": null,
+      "box": {
+        "x": 0.0476,
+        "y": 0.1124,
+        "w": 0.9048,
+        "h": 0.0106
+      },
+      "px": {
+        "x": 64,
+        "y": 85,
+        "w": 1216,
+        "h": 8
+      },
+      "aspect": 152,
+      "palette": [
+        {
+          "hex": "#0a1919",
+          "coverage": 0.5443
+        },
+        {
+          "hex": "#575949",
+          "coverage": 0.3612
+        },
+        {
+          "hex": "#2f3b38",
+          "coverage": 0.0829
+        },
+        {
+          "hex": "#667555",
+          "coverage": 0.0082
+        },
+        {
+          "hex": "#181828",
+          "coverage": 0.0033
+        }
+      ],
+      "detail": {
+        "energy": 11.668
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "tagline",
+      "kind": "text",
+      "note": "When the lamp dies, the city falls. in ivory book serif",
+      "grid": null,
+      "box": {
+        "x": 0.6667,
+        "y": 0.7302,
+        "w": 0.2396,
+        "h": 0.0423
+      },
+      "px": {
+        "x": 896,
+        "y": 552,
+        "w": 322,
+        "h": 32
+      },
+      "aspect": 10.0625,
+      "palette": [
+        {
+          "hex": "#0f1d1c",
+          "coverage": 0.8228
+        },
+        {
+          "hex": "#e5e6da",
+          "coverage": 0.0599
+        },
+        {
+          "hex": "#6f726b",
+          "coverage": 0.0531
+        },
+        {
+          "hex": "#3c4237",
+          "coverage": 0.0445
+        },
+        {
+          "hex": "#131828",
+          "coverage": 0.0197
+        }
+      ],
+      "detail": {
+        "energy": 63.4933
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 26,
+          "capHeightPx": 16.4,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5488,
+          "advTall": 0.4573,
+          "advX": 0.5488,
+          "gap": 0.0762,
+          "xRatio": 0.6799,
+          "stemW": 0.1417,
+          "contrast": 1.3132,
+          "serif": null,
+          "densTall": 0.4716,
+          "densX": 0.5265,
+          "weight": 0.4716
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular",
+        "chosen": {
+          "family": "Alyamama",
+          "weight": 300,
+          "fontSizePx": 23,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 27,
+            "capHeightPx": 16.4,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.5477,
+            "advTall": 0.4565,
+            "advX": 0.5477,
+            "gap": 0.0913,
+            "xRatio": 0.6803,
+            "stemW": 0.1277,
+            "contrast": 1.3343,
+            "serif": null,
+            "densTall": 0.4186,
+            "densX": 0.4644,
+            "weight": 0.4186
+          },
+          "stamp": "30afecea8229"
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "kind": "control",
+      "note": "brass foil label button READ CHAPTER ONE",
+      "grid": null,
+      "box": {
+        "x": 0.6949,
+        "y": 0.7963,
+        "w": 0.183,
+        "h": 0.0794
+      },
+      "px": {
+        "x": 934,
+        "y": 602,
+        "w": 246,
+        "h": 60
+      },
+      "aspect": 4.1,
+      "palette": [
+        {
+          "hex": "#c19c61",
+          "coverage": 0.6165
+        },
+        {
+          "hex": "#172725",
+          "coverage": 0.1345
+        },
+        {
+          "hex": "#e7c285",
+          "coverage": 0.0992
+        },
+        {
+          "hex": "#6c694a",
+          "coverage": 0.0899
+        },
+        {
+          "hex": "#9e7849",
+          "coverage": 0.0599
+        }
+      ],
+      "detail": {
+        "energy": 34.0472
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 1,
+          "capHeightPx": 10.5,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 23.4286,
+          "advTall": 23.4286,
+          "advX": null,
+          "gap": 0,
+          "xRatio": 0.5692,
+          "stemW": null,
+          "contrast": null,
+          "serif": null,
+          "densTall": 0.6846,
+          "densX": null,
+          "weight": 0.6846
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "booklink",
+      "kind": "text",
+      "note": "small link Book I â€” The Last Lamp",
+      "grid": null,
+      "box": {
+        "x": 0.7247,
+        "y": 0.8836,
+        "w": 0.122,
+        "h": 0.0291
+      },
+      "px": {
+        "x": 974,
+        "y": 668,
+        "w": 164,
+        "h": 22
+      },
+      "aspect": 7.4545,
+      "palette": [
+        {
+          "hex": "#1c2d2c",
+          "coverage": 0.8477
+        },
+        {
+          "hex": "#465149",
+          "coverage": 0.0682
+        },
+        {
+          "hex": "#a0a79e",
+          "coverage": 0.0614
+        },
+        {
+          "hex": "#768075",
+          "coverage": 0.0227
+        }
+      ],
+      "detail": {
+        "energy": 25.934
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 15,
+          "capHeightPx": 10.8,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.62,
+          "advTall": 0.62,
+          "advX": 0.589,
+          "gap": 0.093,
+          "xRatio": 0.7034,
+          "stemW": 0.1736,
+          "contrast": 1.2928,
+          "serif": 0.5384,
+          "densTall": 0.5033,
+          "densX": 0.5688,
+          "weight": 0.5033
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "beam",
+      "kind": "chrome",
+      "note": "warm lamp light cone from the lighthouse lamp toward upper right, rendered live by a WebGL shader that follows the pointer",
+      "grid": null,
+      "codeDrawn": true,
+      "box": {
+        "x": 0.1563,
+        "y": 0.1984,
+        "w": 0.3869,
+        "h": 0.6217
+      },
+      "px": {
+        "x": 210,
+        "y": 150,
+        "w": 520,
+        "h": 470
+      },
+      "aspect": 1.1064,
+      "palette": [
+        {
+          "hex": "#0b1918",
+          "coverage": 0.4673
+        },
+        {
+          "hex": "#413a2c",
+          "coverage": 0.1637
+        },
+        {
+          "hex": "#5e5132",
+          "coverage": 0.1526
+        },
+        {
+          "hex": "#947748",
+          "coverage": 0.1114
+        },
+        {
+          "hex": "#c19c60",
+          "coverage": 0.1051
+        }
+      ],
+      "detail": {
+        "energy": 12.3913
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "shade",
+      "kind": "chrome",
+      "note": "dark empty ground above the title, page background only",
+      "grid": null,
+      "codeDrawn": true,
+      "box": {
+        "x": 0,
+        "y": 0.2646,
+        "w": 0.4018,
+        "h": 0.0992
+      },
+      "px": {
+        "x": 0,
+        "y": 200,
+        "w": 540,
+        "h": 75
+      },
+      "aspect": 7.2,
+      "palette": [
+        {
+          "hex": "#081818",
+          "coverage": 0.99
+        },
+        {
+          "hex": "#313121",
+          "coverage": 0.01
+        }
+      ],
+      "detail": {
+        "energy": 1.9627
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "1feecf7690ab7731c923761f69c573221777c7154d083d2a79e7697125bf9eb9",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "342c447a370a627ab7453ef377c103f966aa9fdbdfde28b09320004f5e0ca704"
+  }
+}

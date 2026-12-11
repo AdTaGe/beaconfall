@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# raw 2K generations (~70 MB); web-ready copies live in public/img
+assets/raw/
+assets/plates/
+.impeccable/review/serve.log
