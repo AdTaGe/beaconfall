@@ -106,4 +106,5 @@ Small print: This is a demo form for a fictional series. No address is stored or
 
 BEACONFALL is a work of fiction. The series, its author Oren Hale, its creatures and its places are invented for this site. Any resemblance to real books or people is accidental.
 Contact: hello@beaconfall.example · Rights: rights@beaconfall.example
+Images generated for this site; all characters and places are fictional.
 Back to the top
