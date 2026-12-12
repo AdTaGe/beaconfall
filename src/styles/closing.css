@@ -1,0 +1,67 @@
+/* Newsletter and footer: a quiet colophon at the back of the book, not a marketing box. */
+.letter {
+  padding: clamp(6rem, 11vw, 10rem) var(--pad-x) clamp(5rem, 9vw, 8rem);
+  background: var(--ground-lift); text-align: center;
+}
+.letter > * { max-width: 34rem; margin-inline: auto; }
+.letter h2 {
+  font-size: clamp(2.4rem, 4.4vw, 4.25rem); line-height: 0.95; text-transform: uppercase;
+  color: var(--brass); letter-spacing: 0.01em;
+}
+/* a short engraved rule under the title, like the excerpt's source line */
+.letter h2::after {
+  content: ''; display: block; width: 4rem; height: 2px; margin: 1.6rem auto 0;
+  background: linear-gradient(var(--brass-deep) 0 1px, rgb(8 14 14) 1px);
+}
+.letter__body { margin-top: 1.6rem; color: var(--ivory); font-size: 1.08rem; line-height: 1.6; text-wrap: pretty; }
+
+.letter__form { margin-top: 2.6rem; text-align: left; }
+.letter__form label {
+  display: block; color: var(--ivory-dim); font-size: 1rem; font-weight: 500;
+  font-variant-caps: all-small-caps; letter-spacing: 0.12em;
+}
+.letter__row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+.letter__row input {
+  flex: 1; min-width: 0; padding: 0.7rem 0.1rem 0.55rem; border: 0; border-bottom: 1px solid var(--brass-deep);
+  border-radius: 0; background: transparent; color: var(--ivory); caret-color: var(--brass-light);
+  font: inherit; font-size: 1.08rem; font-weight: 400;
+  transition: border-color 0.3s var(--ease-out);
+}
+.letter__row input:hover { border-bottom-color: var(--brass); }
+.letter__row input:focus-visible { border-bottom-color: var(--brass-light); }
+.letter__row input[aria-invalid='true'] { border-bottom-color: #e7a585; }
+.letter__row button {
+  flex: none; padding: 0.65rem 1.4rem; border: 1px solid rgb(193 156 97 / 0.7); border-radius: 3px;
+  background: transparent; color: var(--brass-light); font: inherit; font-size: 1rem; font-weight: 500;
+  letter-spacing: 0.04em; cursor: pointer;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+.letter__row button:hover { background: var(--brass); color: var(--ground); }
+.letter__error { min-height: 1.6em; margin: 0.6rem 0 0; color: #f0b598; font-size: 0.98rem; font-weight: 400; }
+.letter__done {
+  margin-top: 2.6rem; padding: 1.4rem 0; border-block: 1px solid rgb(156 121 71 / 0.6);
+  color: var(--brass-light); font-size: 1.15rem; font-style: italic; font-weight: 400;
+}
+.letter__small { margin-top: 1.4rem; color: var(--ivory-dim); font-size: 0.92rem; }
+
+.foot {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: end;
+  padding: clamp(3rem, 5vw, 4.5rem) var(--pad-x); border-top: 1px solid rgb(156 121 71 / 0.35);
+  background: var(--ground); color: var(--ivory-dim); font-size: 0.95rem;
+}
+.foot p { margin: 0; max-width: 62ch; grid-column: 1; }
+.foot__contact a, .foot__top { color: var(--ivory); text-decoration-color: var(--brass-deep); }
+.foot__contact a:hover, .foot__top:hover { color: var(--brass-light); }
+.foot__fine { font-style: italic; }
+.foot__top {
+  grid-column: 2; grid-row: 1 / span 3; align-self: end; white-space: nowrap;
+  font-weight: 500; font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-size: 1.05rem;
+}
+
+@media (max-width: 768px) {
+  .letter__row { flex-direction: column; }
+  .letter__row button { align-self: flex-start; }
+  .foot { grid-template-columns: 1fr; }
+  .foot__top { grid-column: 1; grid-row: auto; justify-self: start; }
+  .foot__contact a { overflow-wrap: anywhere; }
+}

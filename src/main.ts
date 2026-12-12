@@ -9,12 +9,16 @@ import './styles/lore.css';
 import './styles/bestiary.css';
 import './styles/books.css';
 import './styles/excerpt.css';
+import './styles/coast.css';
+import './styles/closing.css';
 import { getQualityTier, readEnv } from './lib/quality';
 import { initMotion } from './lib/motion';
 import { initLore } from './sections/lore';
 import { initBestiary } from './sections/bestiary';
 import { initBooks } from './sections/books';
 import { initExcerpt } from './sections/excerpt';
+import { initCoast } from './sections/coast';
+import { initNewsletter } from './sections/newsletter';
 
 document.documentElement.classList.add('js');
 const tier = getQualityTier(readEnv());
@@ -25,6 +29,8 @@ initLore(tier);
 initBestiary(tier, lenis);
 initBooks();
 initExcerpt(tier);
+initCoast(tier);
+initNewsletter();
 
 const heroCanvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
 if (tier === 'full' && heroCanvas) {

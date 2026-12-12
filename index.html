@@ -253,9 +253,58 @@
       <!-- layer play 4: the Hollow Warden hooks its claw over the page's right edge, just outside the light -->
       <img class="read__warden" src="/img/warden-cling.webp" srcset="/img/warden-cling-500.webp 500w, /img/warden-cling.webp 900w" sizes="(max-width: 768px) 38vw, 22vw" width="900" height="1451" alt="" loading="lazy">
     </section>
-    <section id="coast" class="panel" aria-labelledby="coast-h"><h2 id="coast-h">The Beacon Coast</h2></section>
-    <section id="newsletter" class="panel" aria-labelledby="newsletter-h"><h2 id="newsletter-h">Keep the lamp lit</h2></section>
+    <section id="coast" class="coast" aria-labelledby="coast-h">
+      <div class="coast__stage">
+        <div class="coast__chart">
+          <img class="coast__map" src="/img/coast-map.webp" srcset="/img/coast-map-1200.webp 1200w, /img/coast-map.webp 2400w" sizes="(max-width: 768px) 128vw, 92vw" width="2400" height="1350" alt="A dark sea chart of the Beacon Coast: long inlets, scattered islands and a compass rose, with the Beacons drawn in brass." loading="lazy">
+          <!-- label anchors are the lighthouse icons measured on coast-map.webp (% of the chart); the Causeway is the drawn pier -->
+          <ul class="coast__beacons" aria-label="Beacons on the chart">
+            <li data-beacon="salt-reach" style="--x: 25.1%; --y: 18.1%">Salt Reach</li>
+            <li data-beacon="fallen-cape" style="--x: 33.8%; --y: 58.5%">Fallen Cape</li>
+            <li data-beacon="kessler-point" style="--x: 52.9%; --y: 37%">Kessler Point</li>
+            <li data-beacon="gull-ward" style="--x: 30.9%; --y: 31.9%">Gull Ward</li>
+            <li data-beacon="causeway" style="--x: 57.3%; --y: 51.1%">The Causeway</li>
+            <li data-beacon="marrow-light" style="--x: 63.5%; --y: 84.4%">Marrow Light</li>
+            <li data-beacon="low-harbour" data-side="left" style="--x: 84.6%; --y: 89.9%">Low Harbour</li>
+          </ul>
+        </div>
+        <header class="coast__head">
+          <h2 id="coast-h">The Beacon Coast</h2>
+          <p class="coast__deck">Map &amp; record · Scroll to raise the Tide</p>
+        </header>
+        <ol class="coast__gauge" aria-label="Timeline, 2091 to 2117">
+          <li class="coast__event" data-beacon="kessler-point"><time datetime="2091">2091</time><p>Kessler Deep breaches the comet core. The rig goes silent within a week.</p></li>
+          <li class="coast__event" data-beacon="low-harbour"><time datetime="2092">2092</time><p>The first Tide reaches land at Low Harbour. Forty dead by morning.</p></li>
+          <li class="coast__event"><time datetime="2094">2094</time><p>The coast towns raise their lamps. The word “Beacon” enters the charter.</p></li>
+          <li class="coast__event" data-beacon="marrow-light"><time datetime="2099">2099</time><p>Marrow Light goes dark during a storm. It is the first Beaconfall.</p></li>
+          <li class="coast__event" data-beacon="causeway"><time datetime="2106">2106</time><p>The causeway walkers are seen for the first time.</p></li>
+          <li class="coast__event" data-beacon="salt-reach"><time datetime="2113">2113</time><p>The Salt Reach stops answering the signal lamp.</p></li>
+          <li class="coast__event" data-beacon="fallen-cape"><time datetime="2117">2117</time><p>Fallen Cape counts its oil. Book I begins.</p></li>
+        </ol>
+        <img class="coast__crown" src="/img/rustcrown.webp" srcset="/img/rustcrown-700.webp 700w, /img/rustcrown.webp 1400w" sizes="(max-width: 768px) 56vw, 24vw" width="1400" height="1073" alt="" loading="lazy">
+        <div class="coast__fog" aria-hidden="true"><img src="/img/fog.webp" srcset="/img/fog-1200.webp 1200w, /img/fog.webp 2400w" sizes="100vw" width="2400" height="1029" alt="" loading="lazy"></div>
+      </div>
+    </section>
+    <section id="newsletter" class="letter" aria-labelledby="newsletter-h">
+      <h2 id="newsletter-h">Keep the lamp lit</h2>
+      <p class="letter__body">We write only when there's news worth sending, like a date for Book III or an early chapter.</p>
+      <!-- the input has no name, so a JS-off submit only reloads the page and never puts the address in the URL -->
+      <form class="letter__form" action="#newsletter" novalidate>
+        <label for="nl-email">Email address</label>
+        <div class="letter__row">
+          <input id="nl-email" type="email" autocomplete="email" spellcheck="false" aria-describedby="nl-error">
+          <button type="submit">Sign up</button>
+        </div>
+        <p class="letter__error" id="nl-error" aria-live="polite"></p>
+      </form>
+      <p class="letter__small">This is a demo form for a fictional series. No address is stored or sent anywhere.</p>
+    </section>
   </main>
-  <footer class="foot"><p>BEACONFALL is a work of fiction.</p></footer>
+  <footer class="foot">
+    <p class="foot__notice">BEACONFALL is a work of fiction. The series, its author Oren Hale, its creatures and its places are invented for this site. Any resemblance to real books or people is accidental.</p>
+    <p class="foot__contact">Contact: <a href="mailto:hello@beaconfall.example">hello@beaconfall.example</a> · Rights: <a href="mailto:rights@beaconfall.example">rights@beaconfall.example</a></p>
+    <p class="foot__fine">Images generated for this site; all characters and places are fictional.</p>
+    <a class="foot__top" href="#hero">Back to the top</a>
+  </footer>
 </body>
 </html>

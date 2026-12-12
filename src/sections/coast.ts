@@ -1,0 +1,38 @@
+import gsap from 'gsap';
+import type { Tier } from '../lib/quality';
+import { tideState } from '../lib/tide';
+
+// Timeline and labels are static in index.html; on full tier ≥769px this pins the coast and lets scroll raise the Tide.
+export function initCoast(tier: Tier): void {
+  const sec = document.getElementById('coast');
+  if (!sec || tier !== 'full') return; // lite/static: map and timeline as written, static partial tide in CSS
+  const events = [...sec.querySelectorAll<HTMLElement>('.coast__event')];
+  const beacon = (e: HTMLElement) => sec.querySelector(`.coast__beacons [data-beacon="${e.dataset.beacon}"]`);
+
+  const set = (progress: number) => {
+    const { level, drowned, next } = tideState(progress, events.length);
+    sec.style.setProperty('--tide-level', String(level));
+    events.forEach((e, i) => {
+      e.classList.toggle('is-drowned', i < drowned); // dimmed under the fog, never hidden
+      e.classList.toggle('is-next', i === next);
+      beacon(e)?.classList.toggle('is-drowned', i < drowned);
+    });
+  };
+
+  gsap.matchMedia().add('(min-width: 769px)', () => {
+    sec.classList.add('is-tide'); // layout first, so the pin measures the pinned stage
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sec, pin: true, start: 'top top', end: '+=180%', scrub: true,
+        onUpdate: (st) => set(st.progress), onRefresh: (st) => set(st.progress),
+      },
+    });
+    tl.fromTo(sec.querySelector('.coast__crown'), { xPercent: 0 }, { xPercent: -130, ease: 'none' });
+    set(0);
+    return () => {
+      sec.classList.remove('is-tide');
+      sec.style.removeProperty('--tide-level');
+      sec.querySelectorAll('.is-drowned, .is-next').forEach((el) => el.classList.remove('is-drowned', 'is-next'));
+    };
+  });
+}
