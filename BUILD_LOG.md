@@ -115,3 +115,16 @@ See `assets/CREDITS.md` for every row. Models: nano_banana_3 (scenes, cutouts, d
 - seedream_5_5: 4.5
 - gpt_image_2_6: 8.0
 - Total 24.50 of 50, with 25.50 left. Details in `assets/CREDITS.md`.
+
+### Visual round 2 (user feedback; subagent: opus)
+
+- **Feedback:** the Bestiary felt empty and the hero creature was repeated in it. The Read section's creature was badly placed. The newsletter section was bare.
+- **New Higgsfield images:** 11 in all, 8 from gpt_image_2_6 and 3 from nano_banana_3, for 18.25 credits:
+  - six creature environments
+  - a keeper-and-ivy-arch newsletter scene
+  - a library revealed under the lamp
+  - drifting pages, hanging lanterns and "Tide drifter" creatures, all on black for screen blend
+- **Bestiary:** a changing environment behind each dossier, with a cross-fade, Ken Burns drift, pointer parallax and lamp reveal. The repeated Tidemother face is gone. The Wickmoth no longer covers the text, and Saltjaw now faces the harpooner.
+- **Read:** the Warden was removed. Glowing pages and lanterns flow in the gutters, and the library appears under the lamp.
+- **Coast:** the Rustcrown dissolves into the fog at full tide, and the map zooms and drifts with the tide.
+- **Newsletter:** the keeper points at the form set inside the arch.
