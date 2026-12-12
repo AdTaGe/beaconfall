@@ -92,3 +92,26 @@ See `assets/CREDITS.md` for every row. Models: nano_banana_3 (scenes, cutouts, d
   - The hero height now has a zero guard.
   - The coast pin needs 720px of height.
 - **Focus walk:** at 1440 and 390 focus is always visible and nothing traps it. The mobile menu closes on Esc and returns focus to the toggle.
+
+### Motion (impeccable animate/overdrive, subagent: opus)
+
+- **Foil thread:** a brass hairline draws down the left margin as you scroll, from the hero lamp to the coast timeline's rule. A node lights at each section. It is hidden below 769px.
+- **Foil catch:** each section heading gets one light sweep the first time it enters view.
+- **Reduced motion:** the thread is drawn in full and static, with no sweep.
+- The tide flicker and the warden sway now run only while they are on screen.
+
+### Verification (controller)
+
+- Final review was trimmed at the user's request ("don't nitpick, keep it good"), so there was no whole-branch review and no finish or motion reviewer agents.
+- `npm run build` has 0 TS errors, and vitest passes 26/26.
+- Checked in the browser: hero and lore render, and the console has no errors.
+- Lighthouse, mobile default: Performance 98, Accessibility 100, Best Practices 100, SEO 92. LCP 1.6s, CLS 0.001.
+- Lighthouse, desktop: Performance 99, Accessibility 100. LCP 0.5s.
+- Full-page screenshots at 1440, 1024, 768 and 390 are in `docs/screenshots/`.
+
+### Credits by model (Higgsfield, 50 budget)
+
+- nano_banana_3: 11.25
+- seedream_5_5: 4.5
+- gpt_image_2_6: 8.0
+- Total 24.50 of 50, with 25.50 left. Details in `assets/CREDITS.md`.
