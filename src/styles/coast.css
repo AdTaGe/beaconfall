@@ -15,12 +15,13 @@
   margin: 1.1rem 0 0; color: var(--ivory-dim); font-size: 1.05rem;
   font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-weight: 400;
 }
-.coast__head { order: -1; }
+.coast__hint { display: none; } /* the scroll hint only exists where scroll drives the Tide */
+.coast.is-tide .coast__hint { display: inline; }
 
 /* chart, full bleed; labels sit on the lighthouse icons by % of the chart */
 .coast__chart {
   position: relative; margin: clamp(2.5rem, 4vw, 3.5rem) calc(-1 * var(--pad-x)) 0;
-  aspect-ratio: 2400 / 1350; container-type: inline-size;
+  aspect-ratio: 2400 / 1350;
   mask-image: linear-gradient(transparent, #000 7%);
 }
 .coast__map { display: block; width: 100%; height: 100%; }
@@ -28,19 +29,19 @@
 .coast__chart::after {
   content: ''; position: absolute; inset: auto 0 0; height: 38%; pointer-events: none;
   background: url('/img/fog-1200.webp') center bottom / 100% 100% no-repeat;
-  opacity: 0.55;
+  opacity: 0.55; z-index: 1;
 }
 .coast__beacons { list-style: none; margin: 0; padding: 0; }
 .coast__beacons li {
-  position: absolute; left: calc(var(--x) + 2.1%); top: var(--y); translate: 0 -50%;
+  position: absolute; z-index: 2; /* above the static tide */ left: calc(var(--x) + 2.1%); top: var(--y); translate: 0 -50%;
   padding: 0.1em 0.5em 0.18em; border-radius: 2px; white-space: nowrap;
   background: rgb(12 20 20 / 0.78); color: var(--ivory);
-  font-size: clamp(0.72rem, 1.05cqi, 0.95rem); font-weight: 500; line-height: 1.3;
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem); font-weight: 500; line-height: 1.3;
   font-variant-caps: all-small-caps; letter-spacing: 0.1em;
   transition: color 0.6s var(--ease-out), background-color 0.6s var(--ease-out);
 }
 .coast__beacons li[data-side='left'] { left: auto; right: calc(100% - var(--x) + 2.1%); }
-.coast__beacons li.is-drowned { color: var(--tide); background: rgb(12 30 28 / 0.55); }
+.coast__beacons li.is-drowned { color: var(--ivory-dim); }
 
 /* the tide staff: one thin brass rule, a node per year */
 .coast__gauge {
@@ -73,9 +74,9 @@
 @keyframes tide-flicker {
   0%, 100% { opacity: 1; } 18% { opacity: 0.45; } 26% { opacity: 1; } 58% { opacity: 0.7; } 64% { opacity: 1; }
 }
-.coast__event.is-drowned::before { background: rgb(143 224 196 / 0.5); }
-.coast__event.is-drowned time { color: var(--tide); }
-.coast__event.is-drowned p { color: rgb(222 236 228); }
+.coast__event.is-drowned::before { background: var(--brass-deep); }
+.coast__event.is-drowned time { color: var(--ivory); font-weight: 400; }
+.coast__event.is-drowned p { color: var(--ivory); } /* the fog over it dims and greens it; AA after compositing */
 
 /* Rustcrown prowls the bottom edge, cropped by it, behind the fog */
 .coast__crown {
@@ -90,21 +91,24 @@
   background: url('/img/fog-1200.webp') center bottom / 100% 100% no-repeat; opacity: 0.6;
 }
 
-/* ---------- pinned tide (full tier, ≥769px) ---------- */
+/* ---------- pinned tide (full tier; same query as coast.ts) ---------- */
+@media (min-width: 769px) and (min-height: 700px) {
 .coast.is-tide { padding: 0; }
 .coast.is-tide::after { display: none; }
 .coast.is-tide .coast__stage {
-  --col: min(27rem, 30vw);
-  --gauge-top: clamp(15rem, 32vh, 19rem);
+  --col: clamp(20rem, 30vw, 27rem);
+  --gauge-top: clamp(14rem, 32vh, 19rem);
   --gauge-b: 7vh;
   --gauge-h: calc(100vh - var(--gauge-top) - var(--gauge-b));
   position: relative; display: block; height: 100vh; overflow: hidden;
 }
 /* open sea under the column; the chart's shore starts just right of it */
 .coast.is-tide .coast__chart {
-  position: absolute; margin: 0; width: 92vw; left: 14vw; top: 50%; translate: 0 -50%;
-  mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent);
+  /* no mask/transform here: the chart must not form a stacking context, so its labels can rise above the fog */
+  position: absolute; margin: 0; width: 92vw; left: 14vw; top: calc(50% - 25.875vw); mask-image: none;
 }
+.coast.is-tide .coast__map { mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent); }
+.coast.is-tide .coast__beacons li { z-index: 4; } /* labels stay readable above the rising fog */
 .coast.is-tide .coast__chart::after { display: none; }
 .coast.is-tide .coast__stage::before { /* scrim keeps the column's type on dark water */
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -120,6 +124,13 @@
 .coast.is-tide .coast__gauge::before { top: 0; bottom: 0; }
 .coast.is-tide .coast__event { flex: 1 1 0; min-height: 0; padding-bottom: 0; }
 .coast.is-tide .coast__event p { font-size: clamp(0.9rem, 0.6rem + 0.8vh, 1rem); }
+  .coast.is-tide .coast__event { grid-template-columns: clamp(3.6rem, 4.4vw, 4.4rem) 1fr; } /* narrow pinned: room for 2-line rows */
+  .coast.is-tide .coast__event p { line-height: 1.42; }
+  @media (max-height: 760px) { /* short pinned: one-line title in the open space above the chart, staff gets the height */
+    .coast.is-tide .coast__stage { --gauge-top: 11rem; --gauge-b: 5vh; }
+    .coast.is-tide .coast__head { top: 2rem; width: auto; white-space: nowrap; }
+    .coast.is-tide h2 { font-size: 2.8rem; }
+  }
 .coast.is-tide .coast__crown { right: auto; left: 64vw; bottom: -4.5vw; width: 24vw; z-index: 2; }
 
 /* one fog edge for chart, creature and timeline: the plate's ~50% alpha line sits level × staff height above the staff's foot */
@@ -137,12 +148,13 @@
   content: ''; display: block; height: 100vh; margin-top: calc(var(--plate-h) * -0.3);
   background: linear-gradient(rgb(52 76 72 / 0), rgb(52 76 72) calc(var(--plate-h) * 0.26), rgb(26 48 43) 50%, rgb(16 34 31));
 }
+}
 
 /* narrow: the chart crops its empty western sea so the labels have room */
 @media (max-width: 768px) {
   .coast { padding-bottom: calc(56vw * 0.766 + 2rem); }
   .coast__chart { width: 128vw; margin-left: calc(-1 * var(--pad-x) - 28vw); margin-right: 0; }
-  .coast__beacons li { font-size: 0.7rem; letter-spacing: 0.08em; }
+  .coast__beacons li { font-size: 0.8rem; letter-spacing: 0.06em; }
   .coast__beacons [data-beacon='marrow-light'] { left: auto; right: calc(100% - var(--x) + 2.1%); } /* clears Low Harbour */
   .coast__crown { width: 56vw; bottom: calc(-56vw * 0.766 * 0.22); }
 }
