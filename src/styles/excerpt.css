@@ -62,7 +62,7 @@ html[data-tier='full'] .read__warden { animation: warden-sway 9s ease-in-out inf
 @keyframes warden-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
 
 @media (max-width: 768px) {
-  .read { --col: 9vw; padding: 5.5rem 9vw calc(38vw * 1.35 + 5rem); }
+  .read { --col: 9vw; padding: 5.5rem 9vw calc(38vw * 1.62 + 4.5rem); } /* warden height (1.62 × width) + its 3rem offset + a gap: clears the source line */
   .read__frame { inset: 1.5rem 4vw; }
   .read__text p + p { text-indent: 1.3em; }
   .read__warden { --w: 38vw; bottom: 3rem; right: calc(4vw - var(--w) * 0.1); }

@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import type { Tier } from '../lib/quality';
 import { tideState } from '../lib/tide';
 
-// Timeline and labels are static in index.html; on full tier ≥769px and ≥700px tall this pins the coast and lets scroll raise the Tide.
+// Timeline and labels are static in index.html; on full tier ≥769px and ≥720px tall this pins the coast and lets scroll raise the Tide.
 export function initCoast(tier: Tier): void {
   const sec = document.getElementById('coast');
   if (!sec || tier !== 'full') return; // lite/static: map and timeline as written, static partial tide in CSS
@@ -20,7 +20,7 @@ export function initCoast(tier: Tier): void {
   };
 
   // short or zoomed screens can't fit seven rows in one stage: they keep the stacked layout
-  gsap.matchMedia().add('(min-width: 769px) and (min-height: 700px)', () => {
+  gsap.matchMedia().add('(min-width: 769px) and (min-height: 720px)', () => {
     sec.classList.add('is-tide'); // layout first, so the pin measures the pinned stage
     const tl = gsap.timeline({
       scrollTrigger: {

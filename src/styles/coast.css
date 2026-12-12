@@ -92,7 +92,7 @@
 }
 
 /* ---------- pinned tide (full tier; same query as coast.ts) ---------- */
-@media (min-width: 769px) and (min-height: 700px) {
+@media (min-width: 769px) and (min-height: 720px) {
 .coast.is-tide { padding: 0; }
 .coast.is-tide::after { display: none; }
 .coast.is-tide .coast__stage {

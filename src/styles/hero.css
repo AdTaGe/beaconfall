@@ -156,7 +156,7 @@
   .hero__title { top: 24%; height: 30%; font-size: 40vw; }
   .hero__wordmark { left: 5vw; top: 14px; }
   .hero__wordmark-name { font-size: 24px; }
-  .hero__wordmark-by { font-size: 9px; }
+  .hero__wordmark-by { font-size: 11px; }
   .hero__rule { left: 5vw; width: 90vw; top: 64px; }
   .js .nav-toggle {
     display: block; right: 5vw; top: 14px; padding: 10px 14px; min-height: 44px;
@@ -174,6 +174,8 @@
   .hero__cta-block { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px; padding-bottom: 6vh; }
   .hero__cta-block > * { position: static; translate: none; }
   .hero__tagline { width: 90%; font-size: 20px; white-space: normal; }
-  .hero__cta { width: auto; height: auto; padding: 16px 28px; font-size: 15px; }
+  .hero__cta { position: relative; inset: auto; width: auto; height: auto; padding: 16px 28px; font-size: 15px; } /* the static reset above would hand its ::before plate line to the whole hero */
+  .hero__cta::before { inset: 4px; }
   .hero__booklink { width: auto; font-size: 14px; padding: 6px 8px; }
 }
+@media (prefers-reduced-motion: reduce) { .hero__cta { transition: none; } }

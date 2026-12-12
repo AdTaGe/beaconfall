@@ -51,6 +51,7 @@
 }
 .foot p { margin: 0; max-width: 62ch; grid-column: 1; }
 .foot__contact a, .foot__top { color: var(--ivory); text-decoration-color: var(--brass-deep); }
+.foot__contact a { padding-block: 0.15em; } /* 24px hit area */
 .foot__contact a:hover, .foot__top:hover { color: var(--brass-light); }
 .foot__fine { font-style: italic; }
 .foot__top {

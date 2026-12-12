@@ -40,11 +40,12 @@ if (tier === 'full' && heroCanvas) {
       const hero = document.getElementById('hero')!;
       let heroH = hero.offsetHeight;
       const ro = new ResizeObserver(() => (heroH = hero.offsetHeight));
-      // shortcut: plain scroll listener, swap for Lenis when it lands
-      const onScroll = () => scene.setScroll(scrollY / heroH);
       const scene = createHeroScene(heroCanvas, {
         onFallback: () => (removeEventListener('scroll', onScroll), ro.disconnect()),
       });
+      // shortcut: plain scroll listener, swap for Lenis when it lands
+      // a collapsed hero (height 0) would hand the scene NaN or Infinity
+      function onScroll() { scene.setScroll(heroH > 0 ? scrollY / heroH : 0); }
       ro.observe(hero);
       addEventListener('scroll', onScroll, { passive: true });
       onScroll();
