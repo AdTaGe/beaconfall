@@ -28,3 +28,20 @@ Hard budget: **50 credits**. Allowed models: nano_banana_3, seedream_5_5, gpt_im
 | 22 | nano_banana_3 | Depth map of Tidemother plate (ref #4) | 2K 1:1 | 0.75 | 23.00 | 27.00 |
 | 23 | nano_banana_3 | Fix: remove stray letters seedream drew under Gaunt Choir hands (edit of #13) | 2K 16:9 | 0.75 | 23.75 | 26.25 |
 | 24 | nano_banana_3 | Fix: remove wall panel seedream drew behind Hollow Warden (edit of #14) | 2K 9:16 | 0.75 | 24.50 | 25.50 |
+
+
+## Round 2 (user granted +50 credits, 2026-12-12; total cap 74.50)
+
+| # | Model | Purpose | Res | Credits | Spent total | Round-2 remaining |
+|---|---|---|---|---|---|---|
+| 25 | gpt_image_2_6 | Tidemother environment scene (replaces repeated hero face in Bestiary) | 2K 16:9 high | 2 | 26.50 | 48.00 |
+| 26 | gpt_image_2_6 | Gaunt Choir drowned cathedral environment | 2K 16:9 high | 2 | 28.50 | 46.00 |
+| 27 | gpt_image_2_6 | Wickmoth lantern market environment | 2K 16:9 high | 2 | 30.50 | 44.00 |
+| 28 | gpt_image_2_6 | Saltjaw tidal flats + harpooner (gives Saltjaw something to face) | 2K 16:9 high | 2 | 32.50 | 42.00 |
+| 29 | gpt_image_2_6 | Hollow Warden lighthouse stairwell environment | 2K 16:9 high | 2 | 34.50 | 40.00 |
+| 30 | gpt_image_2_6 | Rustcrown ship-breaking yard environment | 2K 16:9 high | 2 | 36.50 | 38.00 |
+| 31 | gpt_image_2_6 | Newsletter: keeper pointing, ivy-wreathed arch | 2K 16:9 high | 2 | 38.50 | 36.00 |
+| 32 | gpt_image_2_6 | Read: lamp-revealed library | 2K 16:9 high | 2 | 40.50 | 34.00 |
+| 33 | nano_banana_3 | Read: drifting glowing pages on black (screen blend) | 2K 9:16 | 0.75 | 41.25 | 33.25 |
+| 34 | nano_banana_3 | Read: hanging lantern column on black (screen blend) | 2K 9:16 | 0.75 | 42.00 | 32.50 |
+| 35 | nano_banana_3 | New creatures: Tide drifters on black (screen blend) | 2K 16:9 | 0.75 | 42.75 | 31.75 |
