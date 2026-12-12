@@ -41,7 +41,10 @@
 .letter__done {
   margin-top: 2.6rem; padding: 1.4rem 0; border-block: 1px solid rgb(156 121 71 / 0.6);
   color: var(--brass-light); font-size: 1.15rem; font-style: italic; font-weight: 400;
+  animation: letter-done 250ms var(--ease-out);
 }
+@keyframes letter-done { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .letter__done { animation: none; } }
 .letter__small { margin-top: 1.4rem; color: var(--ivory-dim); font-size: 0.92rem; }
 
 .foot {

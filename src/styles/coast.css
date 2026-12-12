@@ -70,7 +70,8 @@
 /* the one live thing: the year about to go under flickers tide-green */
 .coast__event.is-next::before { background: var(--tide); }
 .coast__event.is-next time { color: var(--tide); }
-.coast__event.is-next time, .coast__event.is-next::before { animation: tide-flicker 1.2s steps(1, end) infinite; }
+/* flickers only while the stage is pinned on screen (.is-live), so the loop never runs offscreen */
+.coast.is-live .coast__event.is-next time, .coast.is-live .coast__event.is-next::before { animation: tide-flicker 1.2s steps(1, end) infinite; }
 @keyframes tide-flicker {
   0%, 100% { opacity: 1; } 18% { opacity: 0.45; } 26% { opacity: 1; } 58% { opacity: 0.7; } 64% { opacity: 1; }
 }
@@ -159,5 +160,5 @@
   .coast__crown { width: 56vw; bottom: calc(-56vw * 0.766 * 0.22); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .coast__event.is-next time, .coast__event.is-next::before { animation: none; }
+  .coast.is-live .coast__event.is-next time, .coast.is-live .coast__event.is-next::before { animation: none; }
 }

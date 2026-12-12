@@ -11,6 +11,7 @@ import './styles/books.css';
 import './styles/excerpt.css';
 import './styles/coast.css';
 import './styles/closing.css';
+import './styles/motion.css';
 import { getQualityTier, readEnv } from './lib/quality';
 import { initMotion } from './lib/motion';
 import { initLore } from './sections/lore';
@@ -19,6 +20,7 @@ import { initBooks } from './sections/books';
 import { initExcerpt } from './sections/excerpt';
 import { initCoast } from './sections/coast';
 import { initNewsletter } from './sections/newsletter';
+import { initFoil } from './sections/foil';
 
 document.documentElement.classList.add('js');
 const tier = getQualityTier(readEnv());
@@ -27,10 +29,11 @@ document.documentElement.dataset.tier = tier;
 const { lenis } = initMotion(tier);
 initLore(tier);
 initBestiary(tier, lenis);
-initBooks();
+initBooks(tier);
 initExcerpt(tier);
 initCoast(tier);
 initNewsletter();
+initFoil(tier); // after initCoast: its end is measured after the coast pin
 
 const heroCanvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
 if (tier === 'full' && heroCanvas) {

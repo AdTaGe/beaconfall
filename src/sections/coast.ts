@@ -24,14 +24,14 @@ export function initCoast(tier: Tier): void {
     sec.classList.add('is-tide'); // layout first, so the pin measures the pinned stage
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: sec, pin: true, start: 'top top', end: '+=180%', scrub: true,
+        trigger: sec, pin: true, start: 'top top', end: '+=180%', scrub: true, toggleClass: 'is-live',
         onUpdate: (st) => set(st.progress), onRefresh: (st) => set(st.progress),
       },
     });
     tl.fromTo(sec.querySelector('.coast__crown'), { xPercent: 0 }, { xPercent: -130, ease: 'none' });
     set(0);
     return () => {
-      sec.classList.remove('is-tide');
+      sec.classList.remove('is-tide', 'is-live');
       sec.style.removeProperty('--tide-level');
       sec.querySelectorAll('.is-drowned, .is-next').forEach((el) => el.classList.remove('is-drowned', 'is-next'));
     };

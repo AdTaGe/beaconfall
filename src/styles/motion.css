@@ -1,0 +1,18 @@
+/* The foil thread: a page-height layer in the left margin, never a target, never wider than the margin. */
+.thread { position: absolute; top: 0; left: 0; z-index: 5; pointer-events: none; overflow: visible; }
+.thread__line { fill: none; stroke-width: 1px; }
+.thread__node { fill: var(--brass); opacity: 0.28; transition: opacity 0.4s var(--ease-out); }
+.thread__node.is-lit { opacity: 1; }
+html[data-tier='static'] .thread__node { transition: none; }
+@media (max-width: 768px) { .thread { display: none; } }
+
+/* Foil catch: JS adds .foil only where @property exists. At rest the highlight sits past the text, so the type is solid brass as before. */
+@property --foil { syntax: '<percentage>'; inherits: false; initial-value: 120%; }
+.foil {
+  width: fit-content; /* the gradient spans the type, not the empty row */
+  background: linear-gradient(100deg, var(--brass) calc(var(--foil) - 18%), var(--brass-light) calc(var(--foil) - 4%), rgb(255 238 206) var(--foil), var(--brass-light) calc(var(--foil) + 4%), var(--brass) calc(var(--foil) + 18%));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; /* fill, not color: section rules set color with more specificity */
+}
+.foil.is-caught { animation: foil-catch 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes foil-catch { from { --foil: -20%; } to { --foil: 120%; } /* the ±18% band is fully off the type at both ends */ }
+@media (prefers-reduced-motion: reduce) { .foil.is-caught { animation: none; } }

@@ -77,13 +77,15 @@ html[data-tier='full'] .book__cover:hover { transform: perspective(1400px) rotat
   color: var(--ground); background: linear-gradient(180deg, var(--brass-light), var(--brass) 55%, var(--brass-deep));
   border: 1px solid var(--brass-light); border-radius: 3px;
   box-shadow: 0 0.5rem 1.1rem rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.25);
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  transition: box-shadow 0.35s var(--ease-out);
 }
 .btn::before {
   content: ''; position: absolute; inset: 4px; border: 1px solid rgb(74 50 18 / 0.55); border-radius: 2px;
   box-shadow: 0 1px 0 rgb(255 240 200 / 0.3), inset 0 1px 0 rgb(255 240 200 / 0.3); pointer-events: none;
+  transition: translate 0.35s var(--ease-out);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 0.7rem 1.4rem rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.3); }
+.btn:hover::before { translate: 0 -1px; } /* the inner frame lifts; the plate never moves under the pointer */
+.btn:hover { box-shadow: 0 0.7rem 1.4rem rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.3); }
 .btn--quiet { color: var(--brass-light); background: transparent; border-color: var(--brass); box-shadow: none; }
 .btn--quiet::before { border-color: rgb(193 156 97 / 0.3); box-shadow: none; }
 .btn--quiet:hover { box-shadow: none; background: rgb(193 156 97 / 0.08); }
@@ -99,5 +101,7 @@ html[data-tier='full'] .book__cover:hover { transform: perspective(1400px) rotat
   .book__cover { width: 68vw; justify-self: center; }
   .book__body { padding-top: 2rem; }
 }
-@media (prefers-reduced-motion: reduce) { .book__cover, .btn { transition: none; } }
+/* edition change: the outgoing label fades over the incoming one (books.ts) */
+.btn__ghost { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .book__cover, .btn, .btn::before { transition: none; } }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

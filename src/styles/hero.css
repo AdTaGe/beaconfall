@@ -130,13 +130,15 @@
   color: var(--ground); background: linear-gradient(180deg, var(--brass-light), var(--brass) 55%, var(--brass-deep));
   border: 1px solid var(--brass-light); border-radius: 3px;
   box-shadow: 0 0.6cqw 1.4cqw rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.25);
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  transition: box-shadow 0.35s var(--ease-out);
 }
 .hero__cta::before {
   content: ''; position: absolute; inset: 0.42cqw; border: 1px solid rgb(74 50 18 / 0.55); border-radius: 2px;
   box-shadow: 0 1px 0 rgb(255 240 200 / 0.3), inset 0 1px 0 rgb(255 240 200 / 0.3); pointer-events: none;
+  transition: translate 0.35s var(--ease-out);
 }
-.hero__cta:hover { transform: translateY(-2px); box-shadow: 0 0.9cqw 1.8cqw rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.3); }
+.hero__cta:hover::before { translate: 0 -1px; } /* the inner frame lifts; the plate never moves under the pointer */
+.hero__cta:hover { box-shadow: 0 0.9cqw 1.8cqw rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.3); }
 .hero__booklink {
   left: 78.57%; translate: -50% 0; top: var(--r-booklink-y); width: max(var(--r-booklink-w), 11rem); padding: 4px 0;
   text-align: center; white-space: nowrap; font-weight: 300; font-size: max(13px, 1.1cqw); color: var(--ivory-dim); text-decoration-thickness: 1px;
@@ -178,4 +180,4 @@
   .hero__cta::before { inset: 4px; }
   .hero__booklink { width: auto; font-size: 14px; padding: 6px 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .hero__cta { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hero__cta, .hero__cta::before { transition: none; } }

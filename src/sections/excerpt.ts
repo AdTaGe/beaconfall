@@ -1,3 +1,4 @@
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Tier } from '../lib/quality';
 import { lampMask, lampRevealAll } from '../lib/lamp';
 
@@ -12,6 +13,7 @@ export function initExcerpt(tier: Tier): void {
   const helper = sec?.querySelector<HTMLElement>('.read__helper');
   const toggle = helper?.querySelector('button');
   if (!sec || !body || !text || !helper || !toggle) return;
+  if (tier === 'full') ScrollTrigger.create({ trigger: sec, toggleClass: 'is-onscreen' }); // the warden's sway loop runs only in view
   // no steerable lamp (lite, static/reduced motion, touch): the page stays lit as authored
   if (lampRevealAll(tier, matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
 
