@@ -1,3 +1,4 @@
+import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Tier } from '../lib/quality';
 import { lampMask, lampRevealAll } from '../lib/lamp';
@@ -13,7 +14,13 @@ export function initExcerpt(tier: Tier): void {
   const helper = sec?.querySelector<HTMLElement>('.read__helper');
   const toggle = helper?.querySelector('button');
   if (!sec || !body || !text || !helper || !toggle) return;
-  if (tier === 'full') ScrollTrigger.create({ trigger: sec, toggleClass: 'is-onscreen' }); // the warden's sway loop runs only in view
+  if (tier === 'full') {
+    ScrollTrigger.create({ trigger: sec, toggleClass: 'is-onscreen' }); // the side drift loops run only in view
+    // the gutters' glowing pages and lanterns rise at different speeds as the page scrolls
+    const scrollTrigger = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.fromTo(sec.querySelector('.read__drift--pages'), { yPercent: 0 }, { yPercent: -22, ease: 'none', scrollTrigger });
+    gsap.fromTo(sec.querySelector('.read__drift--lanterns'), { yPercent: 0 }, { yPercent: -32, ease: 'none', scrollTrigger: { ...scrollTrigger } });
+  }
   // no steerable lamp (lite, static/reduced motion, touch): the page stays lit as authored
   if (lampRevealAll(tier, matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
 

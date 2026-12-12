@@ -110,6 +110,12 @@
 }
 .coast.is-tide .coast__map { mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent); }
 .coast.is-tide .coast__beacons li { z-index: 4; } /* labels stay readable above the rising fog */
+/* the chart sinks into the fog: map and labels share one box and one transform, so the labels ride the map
+   (the ul gets its own layer above the fog; the chart itself stays transform-free, see above) */
+.coast.is-tide .coast__beacons { position: absolute; inset: 0; z-index: 4; }
+.coast.is-tide .coast__map, .coast.is-tide .coast__beacons {
+  transform: translate(calc(var(--tide-level) * -1.6%), calc(var(--tide-level) * -1.2%)) scale(calc(1 + var(--tide-level) * 0.08));
+}
 .coast.is-tide .coast__chart::after { display: none; }
 .coast.is-tide .coast__stage::before { /* scrim keeps the column's type on dark water */
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;

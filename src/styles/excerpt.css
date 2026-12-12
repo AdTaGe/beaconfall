@@ -1,5 +1,5 @@
 /* Read by lamplight: a dark page inside a debossed frame. On full tier with a pointer, the text waits dim
-   and a lamp pool (mask from lampMask) brings it up to full contrast; the Hollow Warden hangs off the frame. */
+   and a lamp pool (mask from lampMask) brings it up to full contrast; glowing pages and lanterns drift in the gutters. */
 @property --lamp-dim { syntax: '<number>'; inherits: true; initial-value: 0.12; }
 
 .read {
@@ -47,27 +47,34 @@
   background: linear-gradient(rgb(88 90 73), rgb(88 90 73) 1px, rgb(15 24 17) 1px, rgb(15 24 17) 2px, transparent 2px) 0 0 / 4rem 2px no-repeat;
 }
 
-/* the frame's right line runs through the cutout's curled claw, ~90% across its width */
-.read__warden {
-  --w: clamp(14rem, 22vw, 24rem);
-  position: absolute; z-index: 2; width: var(--w); height: auto;
-  right: calc(var(--pad-x) - var(--w) * 0.1); bottom: clamp(7rem, 12vw, 12rem);
-  pointer-events: none; filter: brightness(0.72) saturate(0.9);
-  transform-origin: 90% 14%;
-  /* the source is cropped flat at its left and bottom: feather both */
-  mask-image: linear-gradient(#000 62%, transparent 96%), linear-gradient(90deg, transparent, #000 22%);
-  mask-composite: intersect;
+/* live gutters: glowing pages drift down the left, a lantern column hangs at the right; a sticky
+   one-screen band keeps them beside the reader for the whole chapter */
+.read__sides { position: absolute; inset: 0; pointer-events: none; }
+.read__sides-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; mix-blend-mode: screen; } /* sticky isolates: blend the band */
+.read__drift { position: absolute; top: 0; object-fit: cover; }
+html[data-tier='static'] .read__sides-pin { opacity: 0.55; }
+.read__drift--pages { left: 0; width: 14vw; height: 130vh; opacity: 0.5; }
+.read__drift--lanterns { right: 0; width: 24vw; height: 145vh; opacity: 0.6;
+  mask-image: linear-gradient(90deg, transparent, #000 30%); }
+html[data-tier='full'] .read.is-onscreen .read__drift--pages { animation: side-drift 17s ease-in-out infinite alternate; }
+html[data-tier='full'] .read.is-onscreen .read__drift--lanterns { animation: side-drift 23s ease-in-out -8s infinite alternate-reverse; }
+@keyframes side-drift { from { translate: -0.8vw -1.5vh; } to { translate: 0.8vw 2vh; } }
+
+/* the library: only under the lamp, at about a quarter strength, fixed to the window like a room behind the page */
+.read__library {
+  display: none; position: absolute; inset: -14rem; pointer-events: none; opacity: 0.45;
+  background: url('/img/read-library.webp') 0% 40% / max(170vw, 280vh) auto fixed; /* the shelves, not the dark middle, sit behind the column */
+  mask-image: radial-gradient(circle 26rem at calc(var(--lx, 0px) + 14rem) calc(var(--ly, 0px) + 14rem), #000 30%, transparent 75%);
 }
-html[data-tier='full'] .read.is-onscreen .read__warden { animation: warden-sway 9s ease-in-out infinite alternate; }
-@keyframes warden-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+.read.is-lamp:not(.is-lit) .read__library { display: block; }
 
 @media (max-width: 768px) {
-  .read { --col: 9vw; padding: 5.5rem 9vw calc(38vw * 1.62 + 4.5rem); } /* warden height (1.62 × width) + its 3rem offset + a gap: clears the source line */
+  .read { --col: 9vw; padding: 5.5rem 9vw 5rem; }
   .read__frame { inset: 1.5rem 4vw; }
   .read__text p + p { text-indent: 1.3em; }
-  .read__warden { --w: 38vw; bottom: 3rem; right: calc(4vw - var(--w) * 0.1); }
+  .read__sides { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .read__text, .read__glow { transition: none; }
-  .read__warden { animation: none !important; }
+  .read__drift { animation: none !important; }
 }

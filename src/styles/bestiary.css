@@ -81,29 +81,98 @@
 .lamp.is-lit svg { stroke: var(--brass); }
 .lamp.is-lit .lamp__glass { fill: var(--brass-light); }
 
-/* ---- per creature (desktop): play 1 = name over creature, otherwise creature over name ---- */
-.dossier--tidemother .dossier__img {
-  z-index: 1; right: 2cqw; top: 0; width: auto; height: 100%; filter: none;
-  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent); mask-image: radial-gradient(closest-side, #000 58%, transparent);
+/* ---- environments: each dossier carries its scene as a background (stacked layouts) ---- */
+.dossier__env {
+  z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%;
+  filter: brightness(0.82) saturate(0.95); pointer-events: none;
 }
-.dossier--tidemother .dossier__name { top: 30svh; text-shadow: 0 0.02em 0.12em rgb(0 0 0 / 0.55); }
+/* left-side scrim: the field notes always sit on dark water (AA) */
+.dossier::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(8 14 14 / 0.92), rgb(8 14 14 / 0.8) 30%, rgb(8 14 14 / 0.25) 62%, rgb(8 14 14 / 0.3)),
+    linear-gradient(rgb(8 14 14 / 0.55), transparent 22%, transparent 70%, rgb(8 14 14 / 0.6));
+}
 
-.dossier--gaunt-choir .dossier__img { right: 15cqw; bottom: 0; height: 92svh; width: auto; }
+/* ---- pinned: one continuous world behind the track (full tier, same query as bestiary.ts) ---- */
+.bestiary__world { display: none; }
+@media (min-width: 769px) {
+  html[data-tier='full'] .bestiary__pin { position: relative; }
+  html[data-tier='full'] .bestiary__track { position: relative; z-index: 1; }
+  /* a lighter scrim that travels with each dossier, so incoming notes are dark-backed mid-transition too */
+  html[data-tier='full'] .dossier::before { background: linear-gradient(90deg, transparent, rgb(8 14 14 / 0.55) 5%, rgb(8 14 14 / 0.45) 36%, transparent 54%); }
+  /* the scene is the world layer here; the tag stays for screen readers (Tidemother's carries the picture's alt) */
+  html[data-tier='full'] .dossier__env {
+    inset: auto; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+  }
+  html[data-tier='full'] .bestiary__world {
+    display: block; position: absolute; inset: 0 -4%; overflow: hidden; pointer-events: none;
+  }
+  .world__env {
+    position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; object-position: 66% 50%;
+    opacity: 0; filter: brightness(0.86) saturate(1.02);
+    translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -7px);
+    transition: opacity 1.4s var(--ease-out), translate 0.9s var(--ease-out);
+  }
+  .world__env.is-on { opacity: 1; }
+  .bestiary.is-onscreen .world__env { animation: kenburns 28s ease-in-out infinite alternate; }
+  .bestiary.is-onscreen .world__env:nth-child(even) { animation-duration: 34s; animation-direction: alternate-reverse; }
+  @keyframes kenburns { from { scale: 1; } to { scale: 1.09; } }
+
+  /* the lamp: brightens the scene in a pool around the pointer, under the scrim */
+  .world__lamp {
+    --lamp-dim: 0; position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s var(--ease-out);
+    backdrop-filter: brightness(1.75) saturate(1.15) contrast(1.05);
+  }
+  .world__lamp.is-on { opacity: 1; }
+  .bestiary__world::after {
+    content: ''; position: absolute; inset: 0 4%; z-index: 2;
+    background:
+      linear-gradient(90deg, rgb(8 14 14 / 0.9), rgb(8 14 14 / 0.76) 30%, rgb(8 14 14 / 0.15) 60%, rgb(8 14 14 / 0.25)),
+      linear-gradient(rgb(8 14 14 / 0.6), transparent 20%, transparent 72%, rgb(8 14 14 / 0.55));
+  }
+  /* tide drifters: glowing jellyfish crossing the world, behind the type */
+  .world__drifter {
+    position: absolute; z-index: 3; height: auto; mix-blend-mode: screen; opacity: 0.4;
+    left: 0; translate: 0 0;
+  }
+  .world__drifter--1 { top: 4%; width: 34vw; }
+  .world__drifter--2 { top: 48%; width: 22vw; opacity: 0.3; object-fit: cover; aspect-ratio: 1; object-position: 80% 50%; }
+  .world__drifter--3 { top: 22%; width: 16vw; opacity: 0.32; object-fit: cover; aspect-ratio: 0.8; object-position: 18% 40%; }
+  .world__drifter--1 { transform: translate(52vw, 0); }
+  .world__drifter--2 { transform: translate(78vw, 0); }
+  .world__drifter--3 { transform: translate(30vw, 0); }
+  .bestiary.is-onscreen .world__drifter--1 { animation: drift-a 90s linear -30s infinite; }
+  .bestiary.is-onscreen .world__drifter--2 { animation: drift-b 70s linear -50s infinite; }
+  .bestiary.is-onscreen .world__drifter--3 { animation: drift-a 120s linear -80s infinite reverse; }
+  @keyframes drift-a { from { transform: translate(108vw, 4vh); } 50% { transform: translate(40vw, -3vh); } to { transform: translate(-40vw, 5vh); } }
+  @keyframes drift-b { from { transform: translate(-30vw, 6vh); } 50% { transform: translate(40vw, -4vh); } to { transform: translate(110vw, 3vh); } }
+
+  /* the creatures lean the other way from the world */
+  html[data-tier='full'] .dossier__img { translate: calc(var(--mx, 0) * 12px) calc(var(--my, 0) * 8px); transition: translate 0.9s var(--ease-out); }
+}
+
+/* ---- per creature (desktop): the scene sits behind; cutouts stand in front of it ---- */
+.dossier--tidemother .dossier__name { top: 30svh; text-shadow: 0 0.02em 0.12em rgb(0 0 0 / 0.55); }
+.dossier--tidemother .dossier__env { object-position: 62% 30%; }
+
+/* stands in the nave, clear of the survivors at the right */
+.dossier--gaunt-choir .dossier__img { right: 36cqw; bottom: 0; height: 88svh; width: auto; }
 .dossier--gaunt-choir .dossier__name { top: 34svh; }
 
-/* play 2: wings over the name and across the top of the field notes */
-.dossier--wickmoth .dossier__img { right: 3cqw; top: 28svh; width: 62cqw; }
-.dossier--wickmoth .dossier__name { top: 20svh; font-size: 14cqw; }
-.dossier--wickmoth .dossier__body { left: 42cqw; padding-top: 3.2rem; }
+/* the moth hangs over the market, one wing tip brushing the name's last letter; the notes stay clear */
+.dossier--wickmoth .dossier__img { right: 14cqw; top: 1svh; width: 40cqw; }
+.dossier--wickmoth .dossier__name { top: 26svh; font-size: 13cqw; }
 
-.dossier--saltjaw .dossier__img { left: 7cqw; bottom: 0; height: 84svh; width: auto; }
-.dossier--saltjaw .dossier__name { left: auto; right: var(--pad-x); top: 26svh; font-size: 14cqw; }
-.dossier--saltjaw .dossier__body { left: auto; right: var(--pad-x); }
+/* faces right, at the harpooner on the wreck */
+.dossier--saltjaw .dossier__img { left: 37cqw; bottom: 0; height: 70svh; width: auto; scale: -1 1; }
+.dossier--saltjaw .dossier__name { top: 26svh; font-size: 13cqw; }
 
 .dossier--hollow-warden .dossier__img { right: 8cqw; bottom: 0; height: 92svh; width: auto; }
 .dossier--hollow-warden .dossier__name { top: 22svh; font-size: 9.5cqw; }
 
-.dossier--rustcrown .dossier__img { z-index: 1; right: 3cqw; bottom: 5svh; width: 58cqw; filter: brightness(0.62) saturate(0.8); }
+/* prowls the yard, short of the convoy on the gangway */
+.dossier--rustcrown .dossier__img { z-index: 1; right: 31cqw; bottom: 3svh; width: 38cqw; filter: brightness(0.66) saturate(0.85); }
 .dossier--rustcrown .dossier__name { top: 36svh; font-size: 14cqw; text-shadow: 0 0.02em 0.12em rgb(0 0 0 / 0.55); }
 
 /* ---- mobile: stacked, creature above its name block ---- */
@@ -127,4 +196,8 @@
   }
   .dossier .dossier__body { inset: auto; width: auto; margin-top: 1.6rem; padding-top: 1.3rem; }
   .dossier--wickmoth .dossier__img { height: auto; }
+  .dossier .dossier__env { position: absolute; inset: 0; margin: 0; }
+  .dossier::before { background: linear-gradient(rgb(8 14 14 / 0.3), rgb(8 14 14 / 0.55) 40%, rgb(8 14 14 / 0.88) 62%, rgb(8 14 14 / 0.94)); }
+  .dossier--tidemother { padding-top: 78vw; }
+  .dossier--saltjaw .dossier__img { scale: -1 1; }
 }

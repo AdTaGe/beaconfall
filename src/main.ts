@@ -21,6 +21,8 @@ import { initExcerpt } from './sections/excerpt';
 import { initCoast } from './sections/coast';
 import { initNewsletter } from './sections/newsletter';
 import { initFoil } from './sections/foil';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { lampFollow, lampRevealAll } from './lib/lamp';
 
 document.documentElement.classList.add('js');
 const tier = getQualityTier(readEnv());
@@ -34,6 +36,12 @@ initExcerpt(tier);
 initCoast(tier);
 initNewsletter();
 initFoil(tier); // after initCoast: its end is measured after the coast pin
+
+// drift loops (Ken Burns, drifters) run only while their section is on screen
+if (tier === 'full') for (const s of document.querySelectorAll('#bestiary, #newsletter')) ScrollTrigger.create({ trigger: s, toggleClass: 'is-onscreen' });
+const letter = document.getElementById('newsletter');
+const letterLamp = letter?.querySelector<HTMLElement>('.letter__lamp');
+if (letter && letterLamp && !lampRevealAll(tier, matchMedia('(hover: hover) and (pointer: fine)').matches)) lampFollow(letter, letterLamp, 320);
 
 const heroCanvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
 if (tier === 'full' && heroCanvas) {

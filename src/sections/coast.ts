@@ -28,7 +28,10 @@ export function initCoast(tier: Tier): void {
         onUpdate: (st) => set(st.progress), onRefresh: (st) => set(st.progress),
       },
     });
-    tl.fromTo(sec.querySelector('.coast__crown'), { xPercent: 0 }, { xPercent: -130, ease: 'none' });
+    // Rustcrown walks into the fog and is gone at full tide (map scale and drift follow --tide-level in CSS)
+    tl.fromTo(sec.querySelector('.coast__crown'),
+      { xPercent: 0, opacity: 1, filter: 'brightness(0.6) saturate(0.8) blur(0px)' },
+      { xPercent: -130, opacity: 0, filter: 'brightness(0.6) saturate(0.8) blur(12px)', ease: 'none' });
     set(0);
     return () => {
       sec.classList.remove('is-tide', 'is-live');

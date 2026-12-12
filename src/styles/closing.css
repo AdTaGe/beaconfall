@@ -1,9 +1,34 @@
 /* Newsletter and footer: a quiet colophon at the back of the book, not a marketing box. */
+/* the keeper's ivy arch fills the section; the form stands inside the arch on a dark panel she points at */
 .letter {
-  padding: clamp(6rem, 11vw, 10rem) var(--pad-x) clamp(5rem, 9vw, 8rem);
-  background: var(--ground-lift); text-align: center;
+  --panel-w: min(30rem, 33vw);
+  position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center;
+  min-height: max(56.55vw, 44rem); padding: 5vw 0;
+  background: var(--ground); text-align: center;
 }
-.letter > * { max-width: 34rem; margin-inline: auto; }
+.letter__scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.letter__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 18% 50%; filter: brightness(0.92); }
+.letter__scene::after { /* seams into the books above and the footer below */
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(var(--ground), transparent 9%, transparent 88%, var(--ground));
+}
+.letter__lamp {
+  --lamp-dim: 0; position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s var(--ease-out);
+  backdrop-filter: brightness(1.6) saturate(1.15);
+}
+.letter__lamp.is-on { opacity: 1; }
+.letter__drifters {
+  position: absolute; right: -2vw; top: 6%; width: 26vw; height: auto; mix-blend-mode: screen; opacity: 0.42;
+}
+html[data-tier='full'] .letter.is-onscreen .letter__drifters { animation: letter-float 26s ease-in-out infinite alternate; }
+@keyframes letter-float { from { translate: 0 2vh; rotate: -1.5deg; } to { translate: -3vw -3vh; rotate: 1.5deg; } }
+.letter__panel {
+  width: var(--panel-w); margin-left: calc(58vw - var(--panel-w) / 2); /* the arch's dark centre */
+  padding: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 2.6vw, 2.5rem) clamp(1.6rem, 2.4vw, 2.2rem);
+  background: rgb(6 12 12 / 0.74); backdrop-filter: blur(6px);
+  border: 1px solid rgb(193 156 97 / 0.28); border-radius: 50% 50% 6px 6px / 10rem 10rem 6px 6px; /* echoes the arch */
+}
+.letter__panel > * { max-width: 34rem; margin-inline: auto; }
 .letter h2 {
   font-size: clamp(2.4rem, 4.4vw, 4.25rem); line-height: 0.95; text-transform: uppercase;
   color: var(--brass); letter-spacing: 0.01em;
@@ -44,7 +69,7 @@
   animation: letter-done 250ms var(--ease-out);
 }
 @keyframes letter-done { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .letter__done { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .letter__done, .letter__drifters { animation: none !important; } }
 .letter__small { margin-top: 1.4rem; color: var(--ivory-dim); font-size: 0.92rem; }
 
 .foot {
@@ -63,6 +88,12 @@
 }
 
 @media (max-width: 768px) {
+  .letter { display: block; min-height: 0; padding: 0 0 4rem; }
+  /* the keeper and her pointing hand stay; the arch opens above the panel */
+  .letter__scene { position: relative; inset: auto; height: 96vw; }
+  .letter__bg { object-position: 10% 50%; }
+  .letter__drifters { width: 60vw; top: 4%; right: -6vw; }
+  .letter__panel { width: auto; margin: -26vw 5vw 0; border-radius: 50% 50% 6px 6px / 6rem 6rem 6px 6px; padding-top: 3.2rem; }
   .letter__row { flex-direction: column; }
   .letter__row button { align-self: flex-start; }
   .foot { grid-template-columns: 1fr; }
