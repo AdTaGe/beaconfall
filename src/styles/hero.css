@@ -180,4 +180,4 @@
   .hero__cta::before { inset: 4px; }
   .hero__booklink { width: auto; font-size: 14px; padding: 6px 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .hero__cta, .hero__cta::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) {:root:not([data-motion="on"]) .hero__cta, :root:not([data-motion="on"]) .hero__cta::before { transition: none; } }

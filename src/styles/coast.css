@@ -165,6 +165,5 @@
   .coast__beacons [data-beacon='marrow-light'] { left: auto; right: calc(100% - var(--x) + 2.1%); } /* clears Low Harbour */
   .coast__crown { width: 56vw; bottom: calc(-56vw * 0.766 * 0.22); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .coast.is-live .coast__event.is-next time, .coast.is-live .coast__event.is-next::before { animation: none; }
+@media (prefers-reduced-motion: reduce) {:root:not([data-motion="on"]) .coast.is-live .coast__event.is-next time, :root:not([data-motion="on"]) .coast.is-live .coast__event.is-next::before { animation: none; }
 }

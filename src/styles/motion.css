@@ -15,4 +15,4 @@ html[data-tier='static'] .thread__node { transition: none; }
 }
 .foil.is-caught { animation: foil-catch 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes foil-catch { from { --foil: -20%; } to { --foil: 120%; } /* the ±18% band is fully off the type at both ends */ }
-@media (prefers-reduced-motion: reduce) { .foil.is-caught { animation: none; } }
+@media (prefers-reduced-motion: reduce) {:root:not([data-motion="on"]) .foil.is-caught { animation: none; } }

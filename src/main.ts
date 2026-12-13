@@ -12,7 +12,7 @@ import './styles/excerpt.css';
 import './styles/coast.css';
 import './styles/closing.css';
 import './styles/motion.css';
-import { getQualityTier, readEnv } from './lib/quality';
+import { getQualityTier, readEnv, motionOptIn, setMotionOptIn } from './lib/quality';
 import { initMotion } from './lib/motion';
 import { initLore } from './sections/lore';
 import { initBestiary } from './sections/bestiary';
@@ -27,6 +27,19 @@ import { lampFollow, lampRevealAll } from './lib/lamp';
 document.documentElement.classList.add('js');
 const tier = getQualityTier(readEnv());
 document.documentElement.dataset.tier = tier;
+
+// OS asks for reduced motion: offer the visitor an explicit switch instead of silently freezing the page
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const on = motionOptIn();
+  if (on) document.documentElement.dataset.motion = 'on';
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'motion-switch';
+  b.setAttribute('aria-pressed', String(on));
+  b.textContent = on ? 'Reduce motion' : 'Turn motion on';
+  b.addEventListener('click', () => { setMotionOptIn(!on); location.reload(); });
+  document.body.append(b);
+}
 
 const { lenis } = initMotion(tier);
 initLore(tier);

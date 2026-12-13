@@ -29,3 +29,14 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance;
 .panel:nth-of-type(even) { background: var(--ground); }
 .panel h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); text-transform: uppercase; color: var(--brass); letter-spacing: 0.01em; }
 .foot { padding: 3rem var(--pad-x); background: var(--ground); color: var(--ivory-dim); font-size: 0.95rem; }
+
+.motion-switch {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 60;
+  min-height: 44px; padding: 0.6rem 1.1rem;
+  font: 500 0.78rem/1 var(--font-text, serif); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--brass-light, #e7c285); background: rgba(12, 20, 20, 0.86);
+  border: 1px solid var(--brass, #c19c61); border-radius: 2px; cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.motion-switch:hover { background: rgba(23, 35, 31, 0.95); }
+.motion-switch:focus-visible { outline: 2px solid #e7c285; outline-offset: 3px; }

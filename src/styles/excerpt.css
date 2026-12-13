@@ -74,7 +74,5 @@ html[data-tier='full'] .read.is-onscreen .read__drift--lanterns { animation: sid
   .read__text p + p { text-indent: 1.3em; }
   .read__sides { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .read__text, .read__glow { transition: none; }
-  .read__drift { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {:root:not([data-motion="on"]) .read__text, :root:not([data-motion="on"]) .read__glow { transition: none; }:root:not([data-motion="on"]) .read__drift { animation: none !important; }
 }

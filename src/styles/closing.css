@@ -69,7 +69,7 @@ html[data-tier='full'] .letter.is-onscreen .letter__drifters { animation: letter
   animation: letter-done 250ms var(--ease-out);
 }
 @keyframes letter-done { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .letter__done, .letter__drifters { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) {:root:not([data-motion="on"]) .letter__done, :root:not([data-motion="on"]) .letter__drifters { animation: none !important; } }
 .letter__small { margin-top: 1.4rem; color: var(--ivory-dim); font-size: 0.92rem; }
 
 .foot {

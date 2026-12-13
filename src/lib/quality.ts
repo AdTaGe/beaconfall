@@ -17,10 +17,19 @@ export function readEnv(): Parameters<typeof getQualityTier>[0] {
     /* no webgl */
   }
   return {
-    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches && !motionOptIn(),
     coarsePointer: matchMedia('(pointer: coarse)').matches,
     width: innerWidth,
     cores: navigator.hardwareConcurrency || 4,
     webgl,
   };
+}
+
+const MOTION_KEY = 'beaconfall-motion';
+/** Visitor chose "Turn motion on" despite the OS reduce-motion setting. */
+export function motionOptIn(): boolean {
+  try { return localStorage.getItem(MOTION_KEY) === 'on'; } catch { return false; }
+}
+export function setMotionOptIn(on: boolean): void {
+  try { on ? localStorage.setItem(MOTION_KEY, 'on') : localStorage.removeItem(MOTION_KEY); } catch { /* storage blocked: choice lasts this page only */ }
 }
